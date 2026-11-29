@@ -1,5 +1,551 @@
 [
   {
+    "id": "ca01eb1b-333d-4955-a432-0832bd6b834e",
+    "name": "Nyota × Chibi Maruko Chan Series Figures",
+    "url": "https://www.popmart.com/fr/products/ca01eb1b-333d-4955-a432-0832bd6b834e/nyota-chibi-maruko-chan-series-figures",
+    "price": 15,
+    "currency": "EUR",
+    "tags": [
+      "NEW"
+    ],
+    "stock": 2,
+    "businessType": "draw",
+    "saleStartAt": "2026-11-26T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/q3lytVaHV7w5I1PX6OTTBPIzYuVo72VC/UONtxxnEh0IS-coC-1787930365-抽盒机商品_1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/q3lytVaHV7w5I1PX6OTTBPIzYuVo72VC/EdVqG1SZZKArC-WA-1787930012-list_pic.png"
+    ],
+    "skus": [
+      {
+        "name": "Marathons Are the Worst",
+        "skuCode": "IN40600110006001",
+        "barCode": ""
+      },
+      {
+        "name": "That's My Sister",
+        "skuCode": "IN40600110006002",
+        "barCode": ""
+      },
+      {
+        "name": "Grow Taller",
+        "skuCode": "IN40600110006003",
+        "barCode": ""
+      },
+      {
+        "name": "Sooo Lucky",
+        "skuCode": "IN40600110006004",
+        "barCode": ""
+      },
+      {
+        "name": "Focus on Sleep",
+        "skuCode": "IN40600110006005",
+        "barCode": ""
+      },
+      {
+        "name": "I'm Rich",
+        "skuCode": "IN40600110006006",
+        "barCode": ""
+      },
+      {
+        "name": "Daydreaming",
+        "skuCode": "IN40600110006007",
+        "barCode": ""
+      },
+      {
+        "name": "The Best Grandpa",
+        "skuCode": "IN40600110006008",
+        "barCode": ""
+      },
+      {
+        "name": "Eat Well",
+        "skuCode": "IN40600110006009",
+        "barCode": ""
+      },
+      {
+        "name": "My No.1 Friend",
+        "skuCode": "IN40600110006010",
+        "barCode": ""
+      },
+      {
+        "name": "Rest Day",
+        "skuCode": "IN40600110006011",
+        "barCode": ""
+      },
+      {
+        "name": "My Name is Maruko",
+        "skuCode": "IN40600110006012",
+        "barCode": ""
+      },
+      {
+        "name": "Here Comes the Wind",
+        "skuCode": "IN40600110006013",
+        "barCode": ""
+      }
+    ]
+  },
+  {
+    "id": "6eaecd8a-9dae-4056-ad9f-ab61c51ae76a",
+    "name": "θ SKULLPANDA WHO'S ONLINE? Series Change Purse",
+    "url": "https://www.popmart.com/fr/products/6eaecd8a-9dae-4056-ad9f-ab61c51ae76a/-skullpanda-whos-online-series-change-purse",
+    "price": 24,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/IMcpf7JYmzxMEvnW-1795690409-Untitled_Design_78_1.png",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/SNI9gczOdzF8CyV5-1795690489-Untitled_Design_80.png",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/nLENGpojqZ4t9-NJ-1795690496-1795162586312_8586eff201b5f50290ad85e148b1fb3e.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/Sua_aZm8x7oAJMdo-1795690502-1795162586312_ccef487fd9a4d5ce16623de133a7fe42.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Box",
+        "skuCode": "P102606007001",
+        "barCode": ""
+      }
+    ]
+  },
+  {
+    "id": "18c1e04e-0c3e-4263-97e7-144e020a8070",
+    "name": "SKULLPANDA CONNECTING NOW Series Figures Blind Box",
+    "url": "https://www.popmart.com/fr/products/18c1e04e-0c3e-4263-97e7-144e020a8070/skullpanda-connecting-now-series-figures-blind-box",
+    "price": 15,
+    "currency": "EUR",
+    "tags": [
+      "NEW"
+    ],
+    "stock": 2,
+    "businessType": "draw",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/BVpibjM982GYSP6wpdwjh4gLtGFs66Vy/7Ducuzq4GxS6zZa2-1795538404-抽盒机商品.jpg",
+      "https://prod-server-r2.popmart.com/uploads/BVpibjM982GYSP6wpdwjh4gLtGFs66Vy/6AyYLEBTbb51ReWZ-1795538438-list_pic.png"
+    ],
+    "skus": [
+      {
+        "name": "Wishes Pouring In",
+        "skuCode": "P04800110442002",
+        "barCode": ""
+      },
+      {
+        "name": "Ready to Post",
+        "skuCode": "P04800110442012",
+        "barCode": ""
+      },
+      {
+        "name": "You've Got Me",
+        "skuCode": "P04800110442004",
+        "barCode": ""
+      },
+      {
+        "name": "The Unreached",
+        "skuCode": "P04800110442008",
+        "barCode": ""
+      },
+      {
+        "name": "Button Concerto",
+        "skuCode": "P04800110442003",
+        "barCode": ""
+      },
+      {
+        "name": "Punk Wellness",
+        "skuCode": "P04800110442007",
+        "barCode": ""
+      },
+      {
+        "name": "Lost in the Stream",
+        "skuCode": "P04800110442001",
+        "barCode": ""
+      },
+      {
+        "name": "Run My Rules",
+        "skuCode": "P04800110442006",
+        "barCode": ""
+      },
+      {
+        "name": "Calorie Illusion",
+        "skuCode": "P04800110442011",
+        "barCode": ""
+      },
+      {
+        "name": "Fine in Frame",
+        "skuCode": "P04800110442010",
+        "barCode": ""
+      },
+      {
+        "name": "Caffeine Drip",
+        "skuCode": "P04800110442005",
+        "barCode": ""
+      },
+      {
+        "name": "Data Absorption",
+        "skuCode": "P04800110442013",
+        "barCode": ""
+      },
+      {
+        "name": "Love Algorithm",
+        "skuCode": "P04800110442009",
+        "barCode": ""
+      }
+    ]
+  },
+  {
+    "id": "d0ccb89d-e651-4c0e-b06c-8f0352a2d08b",
+    "name": "θ SKULLPANDA WHO'S ONLINE? Series Plush Doll Pendant",
+    "url": "https://www.popmart.com/fr/products/d0ccb89d-e651-4c0e-b06c-8f0352a2d08b/-skullpanda-whos-online-series-plush-doll-pendant",
+    "price": 23,
+    "currency": "EUR",
+    "tags": [
+      "NEW"
+    ],
+    "stock": 2,
+    "businessType": "draw",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/BVpibjM982GYSP6wpdwjh4gLtGFs66Vy/9GA6F_lHWii5fwhH-1795537793-抽盒机商品.jpg",
+      "https://prod-server-r2.popmart.com/uploads/BVpibjM982GYSP6wpdwjh4gLtGFs66Vy/FwX_O9EC4IPf28up-1795537475-list_pic.png"
+    ],
+    "skus": [
+      {
+        "name": "Hum Sentry",
+        "skuCode": "CNP04802810453008",
+        "barCode": ""
+      },
+      {
+        "name": "Node Self",
+        "skuCode": "CNP04802810453010",
+        "barCode": ""
+      },
+      {
+        "name": "Cache Raccoon",
+        "skuCode": "CNP04802810453007",
+        "barCode": ""
+      },
+      {
+        "name": "Memo Bot",
+        "skuCode": "CNP04802810453005",
+        "barCode": ""
+      },
+      {
+        "name": "Roaming Bug",
+        "skuCode": "CNP04802810453001",
+        "barCode": ""
+      },
+      {
+        "name": "Glitch Kitten",
+        "skuCode": "CNP04802810453004",
+        "barCode": ""
+      },
+      {
+        "name": "Miswired Bot",
+        "skuCode": "CNP04802810453003",
+        "barCode": ""
+      },
+      {
+        "name": "Blue Trailing",
+        "skuCode": "CNP04802810453006",
+        "barCode": ""
+      },
+      {
+        "name": "Meme Maniac",
+        "skuCode": "CNP04802810453002",
+        "barCode": ""
+      }
+    ]
+  },
+  {
+    "id": "392cdae6-4186-437b-8544-f577f08316a1",
+    "name": "θ SKULLPANDA WHO'S ONLINE? Series Plush Doll Pendant",
+    "url": "https://www.popmart.com/fr/products/392cdae6-4186-437b-8544-f577f08316a1/-skullpanda-whos-online-series-plush-doll-pendant",
+    "price": 23,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/tvZV8hPTjCrLfagc-1795534255-商城商品_64.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/nO-FfVec2iGJgIYg-1795534315-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/nmjzP9Vx1qSntS8t-1795534315-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/5mytL7WksDZgobtY-1795534315-10.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/yYqFUmZmDRAJCBH_-1795534315-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/X4TUpK__gshM1laJ-1795534315-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/Mz4PJtkqQdsXLU9T-1795534315-5.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/8tDJ_TZZjhIIyW3m-1795534315-6.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/YGwmP4FiZLgGPj-0-1795534315-7.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/7cPm1enb1c9YJM1N-1795534315-8.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/atAIOU_dBpJQKxhO-1795534315-9.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/isGTuskwwJqEvgFw-1795534315-11.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/udkf2hHOF-9nVEyd-1795534315-12.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/wFVL8goNWLIvtgTD-1795534315-13.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Box",
+        "skuCode": "CNP04802810453011",
+        "barCode": "6923886158518"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "CNP04802810453011*8",
+        "barCode": "6923886158518"
+      }
+    ]
+  },
+  {
+    "id": "5705c683-37e7-43c8-b415-d5546a327dfa",
+    "name": "SKULLPANDA CONNECTING NOW Series Figures Blind Box",
+    "url": "https://www.popmart.com/fr/products/5705c683-37e7-43c8-b415-d5546a327dfa/skullpanda-connecting-now-series-figures-blind-box",
+    "price": 15,
+    "currency": "EUR",
+    "tags": [
+      "NEW"
+    ],
+    "stock": 2,
+    "businessType": "shop",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/DMU-j8qM_Nah5kVa-1795533774-商城商品_63.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/0OFa62ExnhYnYoRS-1795533817-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ZWXAzEAP-N2QbHAY-1795533817-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/hrcu_NtEQb_Z8EFe-1795533817-14.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/p3R97rFQ8J1eHuMR-1795533817-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/NAos6zg44zS-lnln-1795533817-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ZK6whGXTTMpsRPfC-1795533817-5.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/-2llCvetZjuhDW5z-1795533817-6.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/jzg1N01s0q2VpF7Q-1795533817-7.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ROsWBwfDmivtngZT-1795533817-8.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ntLkyUOUBix_24nP-1795533817-9.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/NgG6AcSD73gOVGOy-1795533817-10.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/sHquymJ_6zbmxxbk-1795533817-11.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/vRjG-PUNl9Lnq11j-1795533817-12.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/Io0k0s11T5eNym1b-1795533817-13.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/Bzz6eQvotXazyxEs-1795533817-15.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/OoanmWrZZGT1UUlh-1795533817-16.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/KFPJ7oHyzcrcSXLk-1795533817-17.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Box",
+        "skuCode": "INP04800110442014",
+        "barCode": "6979483527059"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "INP04800110442014*12",
+        "barCode": "6979483527059"
+      }
+    ]
+  },
+  {
+    "id": "c36312a1-db52-4df6-9d19-e1b46cffdc33",
+    "name": "POP BEAN SKULLPANDA CONNECTING NOW Series",
+    "url": "https://www.popmart.com/fr/products/c36312a1-db52-4df6-9d19-e1b46cffdc33/pop-bean-skullpanda-connecting-now-series",
+    "price": 4,
+    "currency": "EUR",
+    "tags": [
+      "NEW"
+    ],
+    "stock": 2,
+    "businessType": "shop",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/4UjXs1HfLhgQG4WU-1795532996-Untitled_Design_76_1.png",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/aIwEBwxjl2O953P6-1795533016-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ws7Uz4BfkpgezpGt-1795533016-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/gqBIFWRWdq5oG3BV-1795533016-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/fml4mtVU-ZhM7xha-1795533016-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/G5qjIuqUeZvlSJZa-1795533016-5.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/hJTCZk-UtlmIKP2P-1795533016-6.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/QzletvlLf-_Cwe17-1795533016-7.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/wIJE9Wxb3jkddbwl-1795533016-8.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/7hO1hHNzmfsPWj97-1795533016-9.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/wI8YypTmXZr6wzHR-1795533016-10.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/UCpMgstcoWbauDZW-1795533016-11.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/b-Mv05eD1-nfouLl-1795533016-12.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Box",
+        "skuCode": "INP04801110483015",
+        "barCode": "6923886148397"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "INP04801110483015*12",
+        "barCode": "6923886148397"
+      }
+    ]
+  },
+  {
+    "id": "49eede77-ddbc-4dc3-8057-3da35019e25c",
+    "name": "IVE Fall into Sweetness Series Vinyl Plush Doll Pendant",
+    "url": "https://www.popmart.com/fr/products/49eede77-ddbc-4dc3-8057-3da35019e25c/ive-fall-into-sweetness-series-vinyl-plush-doll-pendant",
+    "price": 23,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/MHlJvRGrPV8-ok_4-1795531426-商城商品_61.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/kbJKy3aTm2G6CBJX-1795531482-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/DXBoJVfbhlku8ZLw-1795531482-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/g0DideuQvkUzG_1x-1795531482-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/IXqn9JIxRmux2x0B-1795531482-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/hEiCYmqpg_h9nNJA-1795531482-5.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/HN64OsmJ-wFzPaJk-1795531482-6.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/VUG-eRnDJrwYYKUP-1795531482-7.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/7mgSF-fOy7FmN3mK-1795531482-8.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ITbLD1bGdR_eVD_X-1795531482-9.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ZE8SnVAhSAxntkDq-1795531482-10.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/HaESZD8n0my01CiD-1795531482-11.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "CNP57302810001013",
+        "barCode": "6923886116945"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "CNP57302810001013*6",
+        "barCode": "6923886116945"
+      }
+    ]
+  },
+  {
+    "id": "aa69dbec-fa7b-4081-b0ed-cf6b81ca73ef",
+    "name": "Peach Riot The Powerpuff Girls Series 1/8 Action Figure",
+    "url": "https://www.popmart.com/fr/products/aa69dbec-fa7b-4081-b0ed-cf6b81ca73ef/peach-riot-the-powerpuff-girls-series-18-action-figure",
+    "price": 54,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/mpDWWrYrqTXpG4t4-1795530225-Untitled_Design_74.png",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/4BLgH0CN8RBhzXtr-1795530268-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/JE62tA3ECo82wD6r-1795530268-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/QMJwuKQYQPZprFpk-1795530268-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/zZ961DgWc1I7Ubw4-1795530268-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ZfQXbCjRo1bRV_vP-1795530268-5.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/mrF6v4ueaIdXLfRO-1795530268-6.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/zqnOtz0PUYc0CUKJ-1795530276-7.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/LKvLtyt2tSHLTbpq-1795530276-8.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Box",
+        "skuCode": "CNP31602110062004",
+        "barCode": "6939579898920"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "CNP31602110062004*3",
+        "barCode": "6939579898920"
+      }
+    ]
+  },
+  {
+    "id": "f2a33dc3-7851-4d73-9d27-c64da1099a42",
+    "name": "MEGA α SKULLPANDA 400% Robert Wun-Vestige d’astre",
+    "url": "https://www.popmart.com/fr/products/f2a33dc3-7851-4d73-9d27-c64da1099a42/mega-skullpanda-400-robert-wun-vestige-dastre",
+    "price": 240,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/zV2V-OoCF8uZSdI2-1795529608-商城商品_59.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/cG_VXTBQFTOVZhqP-1795529681-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/x8mz43aXmt5tCi-2-1795529681-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/gh4Ey5-rLgPfjA3A-1795529681-3.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "1251223073",
+        "barCode": "6923886188812"
+      }
+    ]
+  },
+  {
+    "id": "dab3b868-3316-4fa4-8434-a98f047e415a",
+    "name": "MEGA α SKULLPANDA 1000% Robert Wun-Aux étoiles",
+    "url": "https://www.popmart.com/fr/products/dab3b868-3316-4fa4-8434-a98f047e415a/mega-skullpanda-1000-robert-wun-aux-toiles",
+    "price": 980,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/gK8l26nnGxg9Ck-r-1795528920-商城商品_58.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/E7aAaMYSCnMYbZD0-1795529048-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/sKDInK6mAMlK8vsh-1795529048-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/b7X1HBTuL03mU9V1-1795529048-3.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "1251223074",
+        "barCode": "6923886158570"
+      }
+    ]
+  },
+  {
+    "id": "2199b867-3259-489d-b55f-9d498676cd06",
+    "name": "MEGA JUST DIMOO 700% Childhood Playmate",
+    "url": "https://www.popmart.com/fr/products/2199b867-3259-489d-b55f-9d498676cd06/mega-just-dimoo-700-childhood-playmate",
+    "price": 590,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-11-27T11:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/Hk_yntAXgZlLkqdc-1795606933-Untitled_Design_77_1.png",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/xWpWdF1dPppq0zE6-1795606970-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/YuIQ4Hxbq0WU3HGx-1795606970-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/4QAZFD1T1UrcL4PP-1795606970-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/z4UAbIqPFUvmW-sg-1795606970-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/dT-l_wj4ttIss-9J-1795606970-5.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "1250704035",
+        "barCode": "6941313047884"
+      }
+    ]
+  },
+  {
     "id": "c4bc6fb0-3170-4f38-815d-7e65a337762e",
     "name": "THE MONSTERS Secret Gallery Series Figures",
     "url": "https://www.popmart.com/fr/products/c4bc6fb0-3170-4f38-815d-7e65a337762e/the-monsters-secret-gallery-series-figures",
@@ -90,9 +636,10 @@
     "price": 15,
     "currency": "EUR",
     "tags": [
+      "OUT_OF_STOCK",
       "NEW"
     ],
-    "stock": 2,
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-11-20T11:00:00.000Z",
     "images": [
@@ -1018,9 +1565,10 @@
     "price": 18,
     "currency": "EUR",
     "tags": [
+      "OUT_OF_STOCK",
       "NEW"
     ],
-    "stock": 2,
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-11-06T11:00:00.000Z",
     "images": [
@@ -1359,9 +1907,10 @@
     "price": 18,
     "currency": "EUR",
     "tags": [
+      "OUT_OF_STOCK",
       "NEW"
     ],
-    "stock": 2,
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-10-30T11:00:00.000Z",
     "images": [
@@ -1446,9 +1995,7 @@
     "url": "https://www.popmart.com/fr/products/011b4a21-466e-464f-93c9-20f2abaedf26/crybaby-crying-round-n-round-series-vinyl-plush-pendant-blind-box",
     "price": 20,
     "currency": "EUR",
-    "tags": [
-      "NEW"
-    ],
+    "tags": [],
     "stock": 2,
     "businessType": "draw",
     "saleStartAt": "2026-10-23T10:00:00.000Z",
@@ -1501,9 +2048,9 @@
     "price": 15,
     "currency": "EUR",
     "tags": [
-      "NEW"
+      "OUT_OF_STOCK"
     ],
-    "stock": 1,
+    "stock": 0,
     "businessType": "draw",
     "saleStartAt": "2026-10-23T10:00:00.000Z",
     "images": [
@@ -1554,9 +2101,7 @@
     "url": "https://www.popmart.com/fr/products/9b375e03-fa26-47a9-aaea-21207a405a9d/jujutsu-kaisen-the-culling-game-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [
-      "NEW"
-    ],
+    "tags": [],
     "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-10-23T10:00:00.000Z",
@@ -1593,9 +2138,7 @@
     "url": "https://www.popmart.com/fr/products/c22de3f5-6c0d-4910-a10e-6c410f28c395/crybaby-crying-round-n-round-series-vinyl-plush-pendant-blind-box",
     "price": 20,
     "currency": "EUR",
-    "tags": [
-      "NEW"
-    ],
+    "tags": [],
     "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-10-23T10:00:00.000Z",
@@ -1632,9 +2175,7 @@
     "url": "https://www.popmart.com/fr/products/64599e8f-b5d9-4386-a8a8-c76251f47eff/crybaby-crying-round-n-round-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [
-      "NEW"
-    ],
+    "tags": [],
     "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-10-23T10:00:00.000Z",
@@ -1740,9 +2281,7 @@
     "url": "https://www.popmart.com/fr/products/ad76df91-fabf-4606-88d7-74ef02fc2600/polar-smudge-puff-series-plush-pendant-blind-box",
     "price": 20,
     "currency": "EUR",
-    "tags": [
-      "NEW"
-    ],
+    "tags": [],
     "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-10-23T10:00:00.000Z",
@@ -1779,9 +2318,7 @@
     "url": "https://www.popmart.com/fr/products/da5b9e23-a30c-46e2-bdf7-8e24d8938fa0/pop-action-classic-naruto-chunin-exam-arc-series-figures",
     "price": 23,
     "currency": "EUR",
-    "tags": [
-      "NEW"
-    ],
+    "tags": [],
     "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-10-23T10:00:00.000Z",
@@ -1823,8 +2360,7 @@
     "price": 250,
     "currency": "EUR",
     "tags": [
-      "OUT_OF_STOCK",
-      "NEW"
+      "OUT_OF_STOCK"
     ],
     "stock": 0,
     "businessType": "shop",
@@ -2184,7 +2720,7 @@
     "currency": "EUR",
     "tags": [
       "OUT_OF_STOCK",
-      "NEW"
+      "HOT"
     ],
     "stock": 0,
     "businessType": "shop",
@@ -3144,7 +3680,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-04-03T10:00:00.000Z",
     "images": [
@@ -3215,8 +3751,10 @@
     "url": "https://www.popmart.com/fr/products/fa1e44bd-20b9-4509-94e6-e939b04db2f4/hacipupu-enchanted-realm-tales-series-mini-action-figure",
     "price": 18,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-05-29T10:00:00.000Z",
     "images": [
@@ -3386,7 +3924,7 @@
     "price": 30,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-12-19T10:00:00.000Z",
     "images": [
@@ -3588,7 +4126,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-05-15T10:00:00.000Z",
     "images": [
@@ -3623,7 +4161,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-04-11T02:00:00.000Z",
     "images": [
@@ -3687,8 +4225,10 @@
     "url": "https://www.popmart.com/fr/products/92c70ed6-32ba-46e2-97f4-00e7704f895a/dimoo-moments-in-bloom-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-03-20T10:00:00.000Z",
     "images": [
@@ -3831,7 +4371,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2023-11-09T16:00:00.000Z",
     "images": [
@@ -4655,7 +5195,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-12-12T10:00:00.000Z",
     "images": [
@@ -4689,7 +5229,7 @@
     "price": 72,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-05-29T10:00:00.000Z",
     "images": [
@@ -4954,8 +5494,10 @@
     "url": "https://www.popmart.com/fr/products/255ba387-11fc-4cd0-868e-80fd433f82f0/mega-labubu-400-tenth-anniversary",
     "price": 240,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-01-30T10:00:00.000Z",
     "images": [
@@ -5139,8 +5681,10 @@
     "url": "https://www.popmart.com/fr/products/918bebb6-a549-46ad-9766-0a81fa75b90b/polar-monster-baby-collection-series-plush-pendant-ver1",
     "price": 23,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-11-28T10:00:00.000Z",
     "images": [
@@ -5445,8 +5989,10 @@
     "url": "https://www.popmart.com/fr/products/8616a78a-9ae9-43bb-81f0-0549f3825f03/chaka-luminous-reverie-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-12-19T10:00:00.000Z",
     "images": [
@@ -5506,8 +6052,10 @@
     "url": "https://www.popmart.com/fr/products/82470a6b-4442-4842-b8c0-ab5c58c8f72b/mega-space-molly-1000-stranger-things",
     "price": 1200,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-11-28T10:30:00.000Z",
     "images": [
@@ -6130,7 +6678,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-04-25T02:00:00.000Z",
     "images": [
@@ -6262,7 +6810,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-02-13T10:00:00.000Z",
     "images": [
@@ -6390,8 +6938,10 @@
     "url": "https://www.popmart.com/fr/products/3cc2ff09-5f35-4fa8-8d6b-e05acf94c4a5/hirono-living-wild-fight-for-joy-plush-doll",
     "price": 32,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-06-27T02:00:00.000Z",
     "images": [
@@ -6692,8 +7242,10 @@
     "url": "https://www.popmart.com/fr/products/71c0f270-90a6-44ae-9555-5126e76ba751/twinkle-twinkle-crush-on-you-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-01-23T10:00:00.000Z",
     "images": [
@@ -7180,8 +7732,10 @@
     "url": "https://www.popmart.com/fr/products/c3488fcf-906e-4f7d-b0af-d575a5871233/mega-space-molly-400100-sweet-messages-bear",
     "price": 280,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-01-23T10:00:00.000Z",
     "images": [
@@ -7943,7 +8497,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2024-06-14T02:00:00.000Z",
     "images": [
@@ -8403,7 +8957,7 @@
     "price": 216,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2024-10-25T02:00:00.000Z",
     "images": [
@@ -8704,8 +9258,10 @@
     "url": "https://www.popmart.com/fr/products/a5fb0167-1a97-40cc-a05a-b336d0d8ffa6/twinkle-twinkle-warmth-in-a-freezing-noon-figure",
     "price": 45,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-05-08T10:00:00.000Z",
     "images": [
@@ -8835,7 +9391,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-01-09T10:00:00.000Z",
     "images": [
@@ -9033,7 +9589,7 @@
     "price": 36,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-01-16T10:00:00.000Z",
     "images": [
@@ -9238,7 +9794,7 @@
     "price": 36,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-09-26T10:00:00.000Z",
     "images": [
@@ -12254,7 +12810,7 @@
     "price": 54,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-01-02T10:00:00.000Z",
     "images": [
@@ -12871,8 +13427,10 @@
     "url": "https://www.popmart.com/fr/products/fdbf0358-ae24-43c3-b2df-01e6db159b1d/azura-warm-christmas-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2024-11-22T02:00:00.000Z",
     "images": [
@@ -13201,8 +13759,10 @@
     "url": "https://www.popmart.com/fr/products/2dbf8aa9-c1cc-431d-8a0d-4114f55acec5/hirono-road-journal-series-insulated-tumbler",
     "price": 36,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-12-19T02:00:00.000Z",
     "images": [
@@ -13646,8 +14206,10 @@
     "url": "https://www.popmart.com/fr/products/0ed7f191-40e0-4959-8406-f87fca1c58a3/zsiga-the-winter-of-gifts-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-11-14T10:00:00.000Z",
     "images": [
@@ -14907,8 +15469,10 @@
     "url": "https://www.popmart.com/fr/products/ca87e01d-f5e7-4d6c-8821-3096b0d8a0a8/sweet-bean-your-exclusive-holiday-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-11-07T10:00:00.000Z",
     "images": [
@@ -15046,8 +15610,10 @@
     "url": "https://www.popmart.com/fr/products/a7550ce3-e4f8-4b85-9a98-5c08a1fe3014/sweet-bean-rock-reindeer-figure",
     "price": 36,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2024-10-31T14:00:00.000Z",
     "images": [
@@ -15929,7 +16495,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-07-25T02:00:00.000Z",
     "images": [
@@ -16689,8 +17255,10 @@
     "url": "https://www.popmart.com/fr/products/cc26872d-baa2-4252-9dfc-fbdeb2a8b310/dimoo-crush-on-coffee-series-sachet-pendant-set",
     "price": 24,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-08-08T02:00:00.000Z",
     "images": [
@@ -17718,7 +18286,7 @@
     "price": 18,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-08-08T02:00:00.000Z",
     "images": [
@@ -18655,10 +19223,8 @@
     "url": "https://www.popmart.com/fr/products/3cc2312a-9dae-45f8-bab3-5c19df8038d4/apple-of-my-eye-series-twinkle-twinkle-plush-doll-pillow",
     "price": 72,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-12-12T10:00:00.000Z",
     "images": [
@@ -19594,7 +20160,7 @@
     "price": 24,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-09-25T10:00:00.000Z",
     "images": [
@@ -20235,8 +20801,10 @@
     "url": "https://www.popmart.com/fr/products/fe56ec31-7827-42e1-86ce-218fca1813f2/tinytiny-act-i-sugar-therapy-room-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "draw",
     "saleStartAt": "2026-09-25T12:00:00.000Z",
     "images": [
@@ -20481,8 +21049,10 @@
     "url": "https://www.popmart.com/fr/products/aa06a8c8-3df1-4f15-80df-fd3edbacac9f/skullpanda-where-time-dwells-series-figures-blind-box",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-09-18T10:00:00.000Z",
     "images": [
@@ -23078,7 +23648,7 @@
     "price": 18,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-08-07T10:00:00.000Z",
     "images": [
@@ -23200,8 +23770,10 @@
     "url": "https://www.popmart.com/fr/products/787e4233-25ea-416f-bc90-7b1e065ac4ae/league-of-legends-clash-of-the-cuties-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-07-31T10:00:00.000Z",
     "images": [
@@ -24513,7 +25085,7 @@
     "price": 90,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-02-21T12:00:00.000Z",
     "images": [
@@ -25483,7 +26055,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2024-01-19T12:00:00.000Z",
     "images": [
