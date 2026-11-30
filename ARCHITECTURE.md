@@ -1,6 +1,6 @@
 # Architecture et comportement attendu
 
-> **Ancienne appli.** Ce document décrit l'application statique actuellement en production (`index.html`). Une réécriture en React vit dans `app/` (voir [`app/ARCHITECTURE.md`](./app/ARCHITECTURE.md) et [`app/README.md`](./app/README.md) pour la bascule). Les formats de données, de partage et de sauvegarde ci-dessous restent la référence pour les deux versions.
+> **Document historique.** Il décrit l'ancienne application statique (`index.html`, `exchange.js`, `sw.js`), **supprimée** du dépôt au profit de l'appli React du dossier `app/` (voir [`app/ARCHITECTURE.md`](./app/ARCHITECTURE.md) et [`app/README.md`](./app/README.md)). Les noms de fichiers et de fonctions ci-dessous renvoient à l'ancien code (consultable dans l'historique git) ; les **formats de données, de partage et de sauvegarde, les plafonds et les règles de sécurité** restent la référence de l'appli React.
 
 Document de référence pour éviter les régressions. Toute modification de `index.html` doit respecter les comportements ci-dessous.
 

@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'icons');
+const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'app', 'public', 'icons');
 const INK = [0x1d, 0x1b, 0x19], CREAM = [0xfa, 0xf7, 0xf2], RED = [0xe6, 0x00, 0x12];
 
 // Formes en coordonnées normalisées [0,1], dessinées dans l'ordre (tout reste dans la zone sûre « maskable » : rayon 0,4 autour du centre)
