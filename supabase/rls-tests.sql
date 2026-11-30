@@ -60,6 +60,16 @@ do $$ declare ok boolean := false; begin
     values ('00000000-0000-0000-0000-0000000000a1', 'local:11111111-2222-3333-4444-777777777777', 0, 'exchange', 'X', 'https://exemple.test/x.jpg');
   exception when others then ok := true; end;
   if not ok then raise exception 'FAIL: thumb non data URL acceptée'; end if;
+  ok := false;
+  begin  -- miniature PNG : seuls JPEG et WebP sont acceptés
+    insert into public.listings (owner_id, product_id, image_index, kind, custom_name, thumb)
+    values ('00000000-0000-0000-0000-0000000000a1', 'local:11111111-2222-3333-4444-888888888888', 0, 'exchange', 'X', 'data:image/png;base64,AAAA');
+  exception when others then ok := true; end;
+  if not ok then raise exception 'FAIL: thumb PNG acceptée'; end if;
+  begin  -- miniature WebP : acceptée
+    insert into public.listings (owner_id, product_id, image_index, kind, custom_name, thumb)
+    values ('00000000-0000-0000-0000-0000000000a1', 'local:11111111-2222-3333-4444-999999999999', 0, 'exchange', 'Ma figurine WebP', 'data:image/webp;base64,AAAA');
+  exception when others then raise exception 'FAIL: thumb WebP refusée (%)', sqlerrm; end;
   raise notice 'OK: contraintes des annonces perso';
 end $$;
 

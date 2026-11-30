@@ -96,6 +96,20 @@ export async function processPhoto(file: Blob, maxSide = 1024, quality = 0.82, t
   return blob
 }
 
+// Miniature publiée avec une annonce : la plus grande taille qui tient sous le plafond de la base (`listings.thumb` <= 40 000 caractères,
+// data URL JPEG ou WebP, voir supabase/custom-listings.sql). WebP est ~30 % plus léger que le JPEG à qualité égale : à plafond égal, la
+// miniature est plus grande et plus nette. Si le navigateur ne sait pas encoder en WebP (Safari), `processPhoto` retombe sur JPEG.
+// On essaie du plus net au plus léger et on garde le premier qui passe.
+export const THUMB_MAX_CHARS = 39500
+const THUMB_TIERS: [number, number][] = [[640, 0.8], [560, 0.78], [480, 0.76], [420, 0.72], [360, 0.68], [320, 0.65], [280, 0.62], [240, 0.58], [200, 0.55], [160, 0.5]]
+export async function makeThumb(photo: Blob): Promise<string> {
+  for (const [side, q] of THUMB_TIERS) {
+    const url = await fileToDataUrl(await processPhoto(photo, side, q, 'image/webp'))
+    if (url.length <= THUMB_MAX_CHARS && /^data:image\/(jpeg|webp);base64,/.test(url)) return url
+  }
+  throw new Error('Photo trop détaillée pour être publiée en miniature.')
+}
+
 export function storageError(e: unknown) {
   const x = e as { name?: string; message?: string }
   const detail = `${x?.name || 'Erreur'}${x?.message ? ': ' + x.message : ''}`

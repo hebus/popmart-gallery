@@ -4,7 +4,7 @@ import { ProductImage } from '@/components/ProductImage'
 import type { Catalog } from '@/lib/catalog'
 import * as Exchange from '@/lib/exchange'
 import { listingKey, listingProduct, refreshBadge, setMyListing, useEx, initExchange } from '@/lib/exstore'
-import { fileToDataUrl, photoStore, processPhoto } from '@/lib/photos'
+import { makeThumb, photoStore } from '@/lib/photos'
 import { BASE_URL, SHARE_ID_RE, SHARE_KEY_RE, decryptShare, encryptShare } from '@/lib/share'
 import type { ColItem } from '@/lib/store'
 import { useUi } from '@/lib/ui'
@@ -92,11 +92,11 @@ export function ListingSheet({ cat, c, existing: ex }: { cat: Catalog; c: ColIte
     try {
       const extra: { thumb?: string; custom_name?: string } = {}
       if (c.custom) {
-        if (!existing) {
-          const blob = await photoStore.get(c.src)
-          if (!blob) throw new Error('Photo introuvable sur cet appareil.')
-          extra.thumb = await fileToDataUrl(await processPhoto(blob, 200, 0.7)) // miniature : seule la photo réduite quitte l'appareil
-        }
+        // miniature : seule la photo réduite quitte l'appareil. Régénérée à chaque mise à jour (les anciennes annonces gagnent en netteté) ;
+        // si la photo locale a disparu, une annonce existante garde sa miniature.
+        const blob = await photoStore.get(c.src)
+        if (blob) extra.thumb = await makeThumb(blob)
+        else if (!existing) throw new Error('Photo introuvable sur cet appareil.')
         extra.custom_name = c.name
       }
       const l = await Exchange.publish({ product_id: c.id, image_index: index, kind, price: n, qty, note: note.trim(), ...extra })

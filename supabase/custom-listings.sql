@@ -15,7 +15,8 @@ alter table public.listings add constraint listings_custom_name_check
 
 alter table public.listings drop constraint if exists listings_thumb_check;
 alter table public.listings add constraint listings_thumb_check
-  check (thumb is null or (char_length(thumb) <= 40000 and thumb like 'data:image/jpeg;base64,%'));
+  -- JPEG ou WebP (le WebP, plus léger, permet des miniatures plus nettes pour le même plafond ; Safari retombe sur JPEG)
+  check (thumb is null or (char_length(thumb) <= 40000 and (thumb like 'data:image/jpeg;base64,%' or thumb like 'data:image/webp;base64,%')));
 
 alter table public.listings drop constraint if exists listings_custom_consistency;
 alter table public.listings add constraint listings_custom_consistency

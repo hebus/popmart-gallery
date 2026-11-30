@@ -26,7 +26,7 @@ create table if not exists public.listings (
   qty         int  not null default 1 check (qty between 1 and 99),
   note        text check (note is null or char_length(note) <= 140),
   custom_name text check (custom_name is null or char_length(custom_name) between 1 and 80),
-  thumb       text check (thumb is null or (char_length(thumb) <= 40000 and thumb like 'data:image/jpeg;base64,%')),
+  thumb       text check (thumb is null or (char_length(thumb) <= 40000 and (thumb like 'data:image/jpeg;base64,%' or thumb like 'data:image/webp;base64,%'))),
   created_at  timestamptz not null default now(),
   unique (owner_id, product_id, image_index),
   check (kind = 'sale' or price is null),
