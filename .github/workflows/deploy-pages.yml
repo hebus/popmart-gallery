@@ -1,0 +1,67 @@
+# Construit l'application React (dossier app/) et la publie sur GitHub Pages.
+#
+# - Le job « build » tourne toujours (push sur main, pull request, lancement manuel) : il sert d'intégration continue
+#   (typecheck + build). Rien n'est publié tant que la variable de dépôt PAGES_DEPLOY n'est pas « true ».
+# - Le job « deploy » ne tourne que si PAGES_DEPLOY = true : à activer au moment de la bascule (voir app/README.md, « Bascule »).
+#   Prérequis : Settings > Pages > Source = « GitHub Actions ».
+# - Un push fait par GITHUB_TOKEN (catalogue hebdomadaire) ne déclenche pas ce workflow : update-catalog.yml le relance explicitement.
+name: Build et publication de l'appli
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', 'products.json', 'products.js', '.github/workflows/deploy-pages.yml']
+  pull_request:
+    paths: ['app/**', 'products.json', 'products.js', '.github/workflows/deploy-pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - run: npm ci
+
+      - name: Typecheck et build
+        run: npm run build
+
+      - name: Lint
+        run: npm run lint
+
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: app/dist
+
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && vars.PAGES_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

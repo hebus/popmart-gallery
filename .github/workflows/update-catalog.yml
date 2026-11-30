@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # relancer la publication de l'appli après le commit (un push par GITHUB_TOKEN ne déclenche pas d'autre workflow)
 
 concurrency:
   group: update-catalog
@@ -50,3 +51,5 @@ jobs:
           git add products.json products.js
           git commit -m "chore(catalogue): mise à jour automatique du $(date -u +%F)"
           git push
+          # Le commit ci-dessus est poussé par GITHUB_TOKEN : il ne déclenche pas « Build et publication de l'appli ». On la lance à la main.
+          GH_TOKEN=${{ github.token }} gh workflow run deploy-pages.yml --ref "${GITHUB_REF_NAME}"

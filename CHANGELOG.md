@@ -2,6 +2,13 @@
 
 Numérotation semver : **majeure** = changement incompatible (format de sauvegarde, de partage), **mineure** = nouvelle fonctionnalité, **correctif** = correction. La version affichée en pied de page vient de `APP_VERSION` dans `index.html` ; la date du catalogue vient de `window.PRODUCTS_META` (`products.js`, généré par `node list-products.mjs`). À chaque livraison : incrémenter `APP_VERSION`, ajouter une entrée ici, puis commiter.
 
+## 2.0.0-alpha.3 - 2026-11-30 (appli React, `app/`, pas encore en production)
+- Réécriture de l'application en React (Vite, TypeScript, Tailwind v4, shadcn/ui sur Base UI, GSAP, icônes lucide-animated), interface repensée mobile first : navigation basse (Catalogue, Collection, Wishlist, Échanges), fenêtres en feuilles ancrées en bas, boutons d'image placés de façon cohérente (+ / ✓ en bas à droite, × en haut à droite), sélecteur de quantité pleine largeur.
+- Mêmes fonctionnalités et mêmes données que la 1.10.1 : catalogue, détail, collection (quantités, dossiers, glisser-déposer, sélection), figurines perso, wishlist, sauvegarde par fichier, partages `#c` `#w` `#s`, scanner QR et codes-barres, échanges, intérêts, notifications temps réel, profil et son transfert, transfert direct WebRTC, PWA hors-ligne. Aucun changement de format ni de base : les deux applis peuvent coexister sur la même origine.
+- Plus aucun CDN (GSAP, Supabase, QR, jsQR, ZXing et polices sont dans le build) ; service worker généré au build avec la liste exacte des fichiers.
+- Ajout de `.github/workflows/deploy-pages.yml` (build à chaque push ; publication seulement si la variable de dépôt `PAGES_DEPLOY` vaut `true`) ; `update-catalog.yml` relance ce workflow après un commit de catalogue.
+- Statut : build, typecheck et lint passent ; la check-list de `app/ARCHITECTURE.md` reste à dérouler sur un vrai téléphone avant la bascule (procédure dans `app/README.md`).
+
 ## 1.10.1 - 2026-11-30
 - Correctif : dans l'onglet Échanges, les boutons « Retirer » et « Modifier » de ses propres annonces ne s'affichent plus en haut à gauche de l'écran (conflit de classe CSS `.ghost` avec l'aperçu de glisser-déposer ; variante renommée `.quiet`).
 

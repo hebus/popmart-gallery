@@ -1,5 +1,7 @@
 # Architecture et comportement attendu
 
+> **Ancienne appli.** Ce document décrit l'application statique actuellement en production (`index.html`). Une réécriture en React vit dans `app/` (voir [`app/ARCHITECTURE.md`](./app/ARCHITECTURE.md) et [`app/README.md`](./app/README.md) pour la bascule). Les formats de données, de partage et de sauvegarde ci-dessous restent la référence pour les deux versions.
+
 Document de référence pour éviter les régressions. Toute modification de `index.html` doit respecter les comportements ci-dessous.
 
 ## Vue d'ensemble
