@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type ComponentType, type Ref } from 'react'
 import { Btn, Btns, BottomSheet, P } from '@/components/BottomSheet'
 import { ProductImage } from '@/components/ProductImage'
 import type { Catalog } from '@/lib/catalog'
@@ -13,12 +13,20 @@ import { LinkButtons, Qr } from './ShareSheets'
 const input = 'h-12 w-full rounded-[14px] border-[1.5px] bg-card px-4 text-base outline-none focus:ring-2 focus:ring-ring'
 const Field = ({ label, children }: { label: string; children: React.ReactNode }) => <label className="grid gap-1 text-sm font-medium">{label}{children}</label>
 
-function Pills<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {
+interface IconHandle { startAnimation: () => void; stopAnimation: () => void }
+type PillIcon = ComponentType<{ size?: number; ref?: Ref<IconHandle> }>
+
+function Pills<T extends string>({ value, options, onChange }: { value: T; options: [T, string, PillIcon?][]; onChange: (v: T) => void }) {
+  const handles = useRef<Record<string, IconHandle | null>>({})
+  const stacked = options.some((o) => o[2]) // avec icônes : icône au-dessus du libellé, pour que « Mes annonces » tienne sur une ligne à 360 px
   return (
     <div className="flex flex-wrap gap-2" role="group">
-      {options.map(([k, l]) => (
-        <button key={k} type="button" aria-pressed={value === k} onClick={() => onChange(k)}
-          className={`h-11 flex-1 rounded-full border-[1.5px] px-4 text-sm ${value === k ? 'border-primary bg-primary font-bold text-primary-foreground' : 'bg-card'}`}>{l}</button>
+      {options.map(([k, l, Icon]) => (
+        <button key={k} type="button" aria-pressed={value === k} onClick={() => { onChange(k); handles.current[k]?.startAnimation() }}
+          className={`flex flex-1 items-center justify-center rounded-[22px] border-[1.5px] ${stacked ? 'h-14 flex-col gap-0.5 px-1 text-[.8rem] leading-tight' : 'h-11 gap-1.5 px-3 text-sm'} ${value === k ? 'border-primary bg-primary font-bold text-primary-foreground' : 'bg-card'}`}>
+          {Icon && <Icon size={18} ref={(h) => { handles.current[k] = h }} />}
+          <span>{l}</span>
+        </button>
       ))}
     </div>
   )

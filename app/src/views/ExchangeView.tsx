@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ProductImage } from '@/components/ProductImage'
+import { BookmarkCheckIcon } from '@/components/ui/bookmark-check'
+import { BoxIcon } from '@/components/ui/box'
 import { XIcon } from '@/components/ui/x'
 import { ConfirmDialog, type Confirm } from '@/components/ConfirmDialog'
 import { Pills } from '@/sheets/ExchangeSheets'
@@ -85,7 +87,7 @@ export function ExchangeView({ catalog, query, onZoom }: { catalog: Catalog; que
   return (
     <section aria-label="Échanges">
       <div className="grid gap-2 pt-3">
-        <Pills value={scope} options={[['all', 'Toutes'], ['mine', 'Mes annonces'], ['interested', 'Mes intérêts']]} onChange={setScope} />
+        <Pills value={scope} options={[['all', 'Toutes'], ['mine', 'Mes annonces', BoxIcon], ['interested', 'Mes intérêts', BookmarkCheckIcon]]} onChange={setScope} />
         <Pills value={kind} options={[['', 'Tous'], ['exchange', 'Échange'], ['sale', 'Vente']]} onChange={setKind} />
       </div>
       <p className="m-0 pt-3 text-sm text-muted-foreground">{loading ? 'Chargement…' : `${found.length} annonce(s)`}</p>
