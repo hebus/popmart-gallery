@@ -19,15 +19,20 @@ create table if not exists public.contacts (
 create table if not exists public.listings (
   id          uuid primary key default gen_random_uuid(),
   owner_id    uuid not null references public.profiles(id) on delete cascade,
-  product_id  text not null check (product_id ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'),
+  product_id  text not null check (product_id ~ '^(local:)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'),
   image_index int  not null check (image_index between 0 and 999),
   kind        text not null check (kind in ('exchange', 'sale')),
   price       numeric(8,2) check (price is null or price between 0 and 99999),
   qty         int  not null default 1 check (qty between 1 and 99),
   note        text check (note is null or char_length(note) <= 140),
+  custom_name text check (custom_name is null or char_length(custom_name) between 1 and 80),
+  thumb       text check (thumb is null or (char_length(thumb) <= 40000 and thumb like 'data:image/jpeg;base64,%')),
   created_at  timestamptz not null default now(),
   unique (owner_id, product_id, image_index),
-  check (kind = 'sale' or price is null)
+  check (kind = 'sale' or price is null),
+  -- figurine perso (product_id 'local:<uuid>') : nom et miniature obligatoires ; catalogue : jamais
+  check ((product_id like 'local:%') = (custom_name is not null and thumb is not null)),
+  check ((custom_name is null) = (thumb is null))
 );
 create index if not exists listings_created_idx on public.listings (created_at desc);
 
@@ -126,8 +131,8 @@ grant insert (id, pseudo), update (pseudo) on public.profiles to authenticated;
 grant select, delete on public.contacts to authenticated;
 grant insert (user_id, value), update (value) on public.contacts to authenticated;
 
-grant insert (owner_id, product_id, image_index, kind, price, qty, note) on public.listings to authenticated;
-grant update (kind, price, qty, note) on public.listings to authenticated;
+grant insert (owner_id, product_id, image_index, kind, price, qty, note, custom_name, thumb) on public.listings to authenticated;
+grant update (kind, price, qty, note, thumb) on public.listings to authenticated;
 grant delete on public.listings to authenticated;
 
 grant select, delete on public.interests to authenticated;

@@ -2,6 +2,15 @@
 
 Numérotation semver : **majeure** = changement incompatible (format de sauvegarde, de partage), **mineure** = nouvelle fonctionnalité, **correctif** = correction. La version affichée en pied de page vient de `APP_VERSION` dans `index.html` ; la date du catalogue vient de `window.PRODUCTS_META` (`products.js`, généré par `node list-products.mjs`). À chaque livraison : incrémenter `APP_VERSION`, ajouter une entrée ici, puis commiter.
 
+## 1.10.1 - 2026-11-30
+- Correctif : dans l'onglet Échanges, les boutons « Retirer » et « Modifier » de ses propres annonces ne s'affichent plus en haut à gauche de l'écran (conflit de classe CSS `.ghost` avec l'aperçu de glisser-déposer ; variante renommée `.quiet`).
+
+## 1.10.0 - 2026-11-30
+- Migration du profil vers un autre appareil : « Mon profil » > « Transférer vers un autre appareil » affiche un QR/lien chiffré valable 5 minutes ; « Récupérer un profil » (ou l'appareil photo) le reprend sur le nouvel appareil. C'est un transfert : l'ancien appareil perd sa session. Aucun changement de base. Ne couvre pas un appareil perdu (prévoir un rattachement e-mail).
+
+## 1.9.0 - 2026-11-30
+- Les figurines perso (photo) peuvent être proposées à l'échange ou en vente (prix optionnel). La photo est publiée en miniature (200 px) après consentement. Base : exécuter `supabase/custom-listings.sql` (colonnes `custom_name`, `thumb`).
+
 ## 1.8.1 - 2026-11-21
 - Mise à jour automatique du catalogue : le stock et les tags (OUT_OF_STOCK, COMING_SOON, NEW), qui changent sans cesse, sont ignorés pour décider de commiter ; plus de commit quotidien pour du simple bruit de stock.
 

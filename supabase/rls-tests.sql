@@ -33,6 +33,36 @@ exception when others then
   raise exception 'FAIL: Alice ne peut pas publier une annonce (%)', sqlerrm;
 end $$;
 
+-- Figurine perso : local:<uuid> avec nom + miniature
+do $$ begin
+  insert into public.listings (owner_id, product_id, image_index, kind, qty, custom_name, thumb)
+  values ('00000000-0000-0000-0000-0000000000a1', 'local:11111111-2222-3333-4444-555555555555', 0, 'exchange', 1, 'Ma figurine', 'data:image/jpeg;base64,AAAA');
+  raise notice 'OK: Alice peut publier une figurine perso';
+exception when others then
+  raise exception 'FAIL: Alice ne peut pas publier une figurine perso (%)', sqlerrm;
+end $$;
+
+do $$ declare ok boolean := false; begin
+  begin  -- local: sans miniature
+    insert into public.listings (owner_id, product_id, image_index, kind, custom_name)
+    values ('00000000-0000-0000-0000-0000000000a1', 'local:11111111-2222-3333-4444-666666666666', 0, 'exchange', 'Sans photo');
+  exception when others then ok := true; end;
+  if not ok then raise exception 'FAIL: annonce perso sans miniature acceptée'; end if;
+  ok := false;
+  begin  -- miniature sur un produit catalogue
+    insert into public.listings (owner_id, product_id, image_index, kind, custom_name, thumb)
+    values ('00000000-0000-0000-0000-0000000000a1', '9b553fac-1f37-4342-9f04-f8f967129f4b', 7, 'exchange', 'X', 'data:image/jpeg;base64,AAAA');
+  exception when others then ok := true; end;
+  if not ok then raise exception 'FAIL: miniature acceptée sur un produit catalogue'; end if;
+  ok := false;
+  begin  -- miniature qui n'est pas un JPEG en data URL
+    insert into public.listings (owner_id, product_id, image_index, kind, custom_name, thumb)
+    values ('00000000-0000-0000-0000-0000000000a1', 'local:11111111-2222-3333-4444-777777777777', 0, 'exchange', 'X', 'https://exemple.test/x.jpg');
+  exception when others then ok := true; end;
+  if not ok then raise exception 'FAIL: thumb non data URL acceptée'; end if;
+  raise notice 'OK: contraintes des annonces perso';
+end $$;
+
 do $$ declare ok boolean := false; begin
   begin
     insert into public.interests (listing_id, user_id) values ('00000000-0000-0000-0000-00000000d001', '00000000-0000-0000-0000-0000000000a1');

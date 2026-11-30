@@ -64,7 +64,7 @@ window.Exchange = (() => {
     return loadMe();
   }
 
-  const LISTING_COLS = 'id,owner_id,product_id,image_index,kind,price,qty,note,created_at,owner:profiles!owner_id(pseudo)';
+  const LISTING_COLS = 'id,owner_id,product_id,image_index,kind,price,qty,note,custom_name,thumb,created_at,owner:profiles!owner_id(pseudo)';
 
   // filters : { kind?: 'exchange'|'sale', scope?: 'all'|'mine'|'interested', page?: number }
   async function listListings({ kind, scope = 'all', page = 0 } = {}) {
@@ -90,16 +90,17 @@ window.Exchange = (() => {
     return new Set(check(await sb.from('interests').select('listing_id').eq('user_id', u.id)).map((r) => r.listing_id));
   }
 
-  // listing : { product_id, image_index, kind, price, qty, note }
+  // listing : { product_id, image_index, kind, price, qty, note, custom_name?, thumb? } (custom_name/thumb : figurine perso)
   async function publish(l) {
     const u = await ensureUser();
     if (!me?.pseudo) await loadMe();
     if (!me?.pseudo) throw new Error('Choisissez d\'abord un pseudo.');
     const fields = { kind: l.kind, price: l.kind === 'sale' ? l.price : null, qty: l.qty, note: l.note || null };
+    if (l.thumb) fields.thumb = l.thumb;
     const ex = check(await sb.from('listings').select('id').eq('owner_id', u.id).eq('product_id', l.product_id).eq('image_index', l.image_index).maybeSingle());
     const row = ex
       ? await sb.from('listings').update(fields).eq('id', ex.id).select(LISTING_COLS).single()
-      : await sb.from('listings').insert({ owner_id: u.id, product_id: l.product_id, image_index: l.image_index, ...fields }).select(LISTING_COLS).single();
+      : await sb.from('listings').insert({ owner_id: u.id, product_id: l.product_id, image_index: l.image_index, ...(l.custom_name ? { custom_name: l.custom_name } : {}), ...fields }).select(LISTING_COLS).single();
     return check(row);
   }
 
@@ -164,7 +165,7 @@ window.Exchange = (() => {
     const u = await sessionUser();
     if (!u) return [];
     const rows = check(await sb.from('notifications')
-      .select('id,read,created_at,from_user_id,listing:listings(id,product_id,image_index,kind),from:profiles!from_user_id(pseudo)')
+      .select('id,read,created_at,from_user_id,listing:listings(id,product_id,image_index,kind,custom_name,thumb),from:profiles!from_user_id(pseudo)')
       .eq('recipient_id', u.id).order('created_at', { ascending: false }).limit(100));
     const contacts = await contactsOf(rows.map((r) => r.from_user_id));
     return rows.map((r) => ({ ...r, contact: contacts.get(r.from_user_id) ?? '' }));
@@ -200,6 +201,29 @@ window.Exchange = (() => {
     return () => sb.removeChannel(ch);
   }
 
+  // ---- Migration du profil vers un autre appareil : la session Supabase est transmise (chiffrée par l'appelant) ----
+  const JWT_RE = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+  const REFRESH_RE = /^[A-Za-z0-9_-]{6,300}$/;
+
+  // Jetons frais (refreshSession) : le délai avant la prochaine rotation automatique est ainsi maximal.
+  async function exportSession() {
+    need();
+    if (!(await sessionUser())) throw new Error('Aucun profil à transférer sur cet appareil.');
+    const { data, error } = await sb.auth.refreshSession();
+    const s = data?.session;
+    if (error || !s) throw new Error('Session expirée : impossible de transférer ce profil.');
+    return { access_token: s.access_token, refresh_token: s.refresh_token };
+  }
+
+  // Remplace la session de cet appareil. Le jeton de rafraîchissement ne sert qu'une fois : l'ancien appareil perd sa session.
+  async function importSession(t) {
+    need();
+    if (!JWT_RE.test(t?.access_token ?? '') || !REFRESH_RE.test(t?.refresh_token ?? '')) throw new Error('Transfert invalide.');
+    const { error } = await sb.auth.setSession({ access_token: t.access_token, refresh_token: t.refresh_token });
+    if (error) throw new Error('Ce transfert n\'est plus valable (profil déjà récupéré ou session révoquée).');
+    return loadMe();
+  }
+
   // Canal de signalisation éphémère (Supabase Realtime « broadcast », aucune table) pour le transfert direct entre appareils.
   // Le nom du canal est un secret aléatoire ; les messages sont chiffrés par l'appelant (voir index.html, section « Transfert direct »).
   // Retourne { ready: Promise (abonné), send(payload), close() }.
@@ -221,7 +245,7 @@ window.Exchange = (() => {
   }
 
   return {
-    configured, PAGE, openChannel,
+    configured, PAGE, openChannel, exportSession, importSession,
     get me() { return me; },
     createShare, getShare, deleteShare,
     loadMe, saveProfile, listListings, myListingsAll, myInterestIds, publish, removeListing, setInterest, contactsOf,

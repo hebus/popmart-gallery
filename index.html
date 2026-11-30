@@ -158,7 +158,7 @@
   .listed[hidden], .contact[hidden], .ribbon[hidden], .proposer[hidden] { display:none; }
   .tagbtn { width:100%; min-height:44px; margin-top:8px; border-radius:999px; border:1.5px solid var(--text); background:var(--card); color:var(--text); font-weight:700; font-size:.88rem; transition:background .25s, color .25s, border-color .25s; }
   .tagbtn.on { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
-  .tagbtn.ghost { border-color:var(--border); font-weight:500; }
+  .tagbtn.quiet { border-color:var(--border); font-weight:500; }
   .acts { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
   .acts .tagbtn { flex:1 1 90px; margin-top:0; }
   .stepper { display:flex; align-items:center; justify-content:space-between; gap:4px; margin-top:4px; }
@@ -302,7 +302,7 @@
 <script src="exchange.js"></script>
 <script>
   // Version de l'appli : à incrémenter à chaque livraison (semver) avec une entrée dans CHANGELOG.md. La date du catalogue vient de products.js.
-  const APP_VERSION = '1.8.1';
+  const APP_VERSION = '1.10.1';
   const BATCH = 40;
   const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const barcodesOf = (p) => [...new Set((p.skus ?? []).map((s) => s.barCode).filter(Boolean))];
@@ -610,11 +610,14 @@
     const stepper = mk('div', 'stepper');
     stepper.append(dec, mk('span', 'qty'), inc);
     const prop = mk('button', 'proposer');
-    prop.onclick = () => c.custom ? openFigureSheet(c) : openListingSheet(c);
+    prop.onclick = () => openListingSheet(c);
+    const edit = mk('button', 'proposer edit', 'Modifier');
+    edit.hidden = !c.custom;
+    edit.onclick = () => openFigureSheet(c);
     const rm = addBtn(true, `Retirer ${c.name} de ma collection`);
     rm.onclick = () => c.custom ? removeCustom(c) : toggle(c);
     const row = mk('div', 'row2');
-    row.append(prop, rm);
+    row.append(prop, edit, rm);
     info.append(mk('div', 'name', c.name), stepper, mk('div', 'listed'), row);
     el.append(pic, info, mark);
     paintCol(el, c);
@@ -675,26 +678,25 @@
   }
 
   const listingKey = (c) => {
+    if (c.custom) return `${c.id}:0`;
     const i = byId.get(c.id)?.images.indexOf(c.src) ?? -1;
     return i < 0 ? null : `${c.id}:${i}`;
   };
+
+  // Produit d'une annonce : catalogue, ou figurine perso (nom + miniature portés par l'annonce)
+  const listingProduct = (l) => l.custom_name
+    ? { name: l.custom_name, key: norm(l.custom_name), images: [l.thumb] }
+    : byId.get(l.product_id);
 
   function paintCol(el, c) {
     el.querySelector('.qty').textContent = `×${c.qty}`;
     el.querySelector('.sbtn').disabled = c.qty <= 1;
     const listed = el.querySelector('.listed');
-    if (c.custom) {
-      listed.hidden = false;
-      listed.textContent = c.note ? `Ma figurine · ${c.note}` : 'Ma figurine';
-      const edit = el.querySelector('.proposer');
-      edit.hidden = false;
-      edit.textContent = 'Modifier';
-      return;
-    }
     const l = myListings.get(listingKey(c));
-    listed.hidden = !l;
+    listed.hidden = !l && !c.custom;
     if (l) listed.textContent = `En annonce · ${kindLabel(l)} ×${l.qty}`;
-    const prop = el.querySelector('.proposer');
+    else if (c.custom) listed.textContent = c.note ? `Ma figurine · ${c.note}` : 'Ma figurine';
+    const prop = el.querySelector('.proposer:not(.edit)');
     prop.hidden = !Exchange.configured;
     prop.textContent = l ? "Modifier l'annonce" : 'Proposer';
   }
@@ -724,7 +726,7 @@
     const max = removed ? 0 : c.qty;
     try {
       if (max < 1) { await Exchange.removeListing(l.id); myListings.delete(key); }
-      else if (l.qty > max) myListings.set(key, await Exchange.publish({ product_id: l.product_id, image_index: l.image_index, kind: l.kind, price: l.price, qty: max, note: l.note }));
+      else if (l.qty > max) myListings.set(key, await Exchange.publish({ product_id: l.product_id, image_index: l.image_index, kind: l.kind, price: l.price, qty: max, note: l.note, custom_name: l.custom_name }));
     } catch {}
     refreshListed();
   }
@@ -1054,7 +1056,7 @@
       mk('h2', '', existing ? 'Modifier ma figurine' : 'Ajouter une figurine'),
       preview, photoBtns, cam, gal,
       field('Nom (obligatoire)', name), field('Note', note), field('Quantité', qty),
-      mk('p', '', "La photo reste sur cet appareil : elle n'est jamais envoyée. Vider les données du site la supprime."),
+      mk('p', '', "La photo reste sur cet appareil. Elle n'est envoyée (en miniature) que si vous proposez cette figurine à l'échange, après votre accord. Vider les données du site la supprime."),
       err, btns,
     );
     $('sheet').addEventListener('close', () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, { once: true });
@@ -1680,6 +1682,8 @@
     if (pm) return receiveDirect(pm[1], pm[2]);
     const sm = /#s=([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})/.exec(text);
     if (sm) return importShare(sm[1], sm[2]);
+    const tm = /#t=([0-9a-f-]{36})\.([A-Za-z0-9_-]{43})/.exec(text);
+    if (tm) return importProfile(tm[1], tm[2]);
     const wm = /#w=([A-Za-z0-9_-]+)/.exec(text);
     if (wm) {
       try { const { items, ignored } = await decodeCollection(wm[1]); askWishImport(items, ignored); }
@@ -1797,7 +1801,7 @@
         try { text = await detect(); } catch {}
         if (scanStream !== stream) return;
         if (text && BARCODE_RE.test(text)) { stopScan(); findByBarcode(text); return; }
-        if (text && /#[cswp]=/.test(text)) { stopScan(); importFromText(text); return; }
+        if (text && /#[cswpt]=/.test(text)) { stopScan(); importFromText(text); return; }
         if (text) msg.textContent = "Ce code n'est ni un code-barres produit ni une collection, wishlist ou transfert Pop Mart.";
       }
       requestAnimationFrame(tick);
@@ -1806,12 +1810,75 @@
   }
 
   function importFromHash() {
-    if (!/^#[cswp]=/.test(location.hash)) return;
+    if (!/^#[cswpt]=/.test(location.hash)) return;
     const h = location.hash;
     history.replaceState(null, '', location.pathname + location.search);
     importFromText(h);
   }
   addEventListener('hashchange', importFromHash);
+
+  // ---- Migration du profil vers un autre appareil ----
+  // Lien/QR `#t=<id du partage>.<clé>` : la session Supabase (jetons) est chiffrée (AES-GCM, clé dans le fragment, jamais envoyée au serveur)
+  // et déposée dans `shares` (mêmes fonctions que le partage de collection). Validité 5 min (échéance DANS le contenu chiffré, plus
+  // le partage est supprimé à la fermeture de la fenêtre). C'est un transfert : le jeton ne sert qu'une fois, l'ancien appareil perd sa session.
+  const PROFILE_XFER_TTL = 5 * 60 * 1000;
+
+  async function openProfileTransfer() {
+    const cancel = mk('div', 'btns');
+    cancel.append(mkBtn('Annuler', '', closeSheet));
+    showSheet(mk('h2', '', 'Transférer mon profil'), mk('p', '', 'Préparation du transfert…'), cancel);
+    let id = null, timer = null;
+    const drop = () => { clearTimeout(timer); if (id) { const i = id; id = null; Exchange.deleteShare(i).catch(() => {}); } };
+    $('sheet').addEventListener('close', drop, { once: true });
+    try {
+      const tokens = await Exchange.exportSession();
+      const plain = new Uint8Array([0, ...new TextEncoder().encode(JSON.stringify({ t: 'profile', exp: Date.now() + PROFILE_XFER_TTL, ...tokens }))]);
+      const { data, key } = await encryptShare(plain);
+      id = await Exchange.createShare(data);
+      if (!$('sheet').open) return drop();
+      timer = setTimeout(() => { drop(); notice('Transfert expiré', 'Le délai de 5 minutes est dépassé. Recommencez si besoin.'); }, PROFILE_XFER_TTL);
+      const link = `${BASE_URL}#t=${id}.${key}`;
+      const qr = qrNode(link);
+      const btns = mk('div', 'btns');
+      btns.append(...linkButtons(link, 'Mon profil Pop Mart'), mkBtn('Annuler le transfert', '', closeSheet));
+      showSheet(
+        mk('h2', '', 'Transférer mon profil'),
+        mk('p', '', "Sur le nouvel appareil, ouvrez ce QR code avec l'appareil photo ou avec le scanner de l'appli (Scanner). Valable 5 minutes."),
+        qr ?? mk('p', 'warn', 'Générateur de QR code indisponible : copiez le lien.'),
+        mk('p', 'warn', "Ce lien donne accès à votre profil : ne le partagez avec personne. Une fois le profil récupéré, il ne fonctionne plus sur cet appareil."),
+        btns,
+      );
+    } catch (e) {
+      drop();
+      notice('Transfert impossible', e.message || 'Erreur');
+    }
+  }
+
+  async function importProfile(id, key) {
+    const status = mk('p', '', 'Téléchargement…');
+    showSheet(mk('h2', '', 'Profil reçu'), status);
+    try {
+      if (!SHARE_ID_RE.test(id) || !SHARE_KEY_RE.test(key)) throw new Error('Lien invalide');
+      if (!Exchange.configured) throw new Error("Les échanges ne sont pas disponibles dans cette version de l'appli.");
+      let data;
+      try { data = await Exchange.getShare(id); } catch { throw new Error('Impossible de joindre le serveur (hors ligne ?).'); }
+      if (!data) throw new Error('Ce transfert a expiré ou a été annulé.');
+      status.textContent = 'Déchiffrement…';
+      let t;
+      try { t = JSON.parse(await decryptShare(data, key)); } catch { throw new Error('Lien invalide ou altéré.'); }
+      if (t?.t !== 'profile' || !(t.exp > Date.now())) throw new Error('Ce transfert a expiré (5 minutes). Recommencez depuis l\'ancien appareil.');
+      const cur = await Exchange.loadMe().catch(() => null);
+      if (cur?.pseudo && !confirm(`Cet appareil a déjà le profil « ${cur.pseudo} ». Le remplacer par le profil transféré ? (Ses annonces restent en ligne mais ne seront plus modifiables d'ici.)`)) return closeSheet();
+      status.textContent = 'Récupération du profil…';
+      const me = await Exchange.importSession(t);
+      Exchange.deleteShare(id).catch(() => {});
+      myListings.clear();
+      initExchange();
+      notice('Profil récupéré', me?.pseudo ? `Bienvenue, ${me.pseudo}. Vos annonces et notifications sont de nouveau accessibles.` : "Profil récupéré, mais aucun pseudo n'est encore défini : ouvrez « Mon profil ».");
+    } catch (e) {
+      notice('Récupération impossible', e.message || 'Lien invalide');
+    }
+  }
 
   // ---- Transfert direct entre deux appareils (WebRTC) ----
   // Mise en relation : canal Supabase Realtime `popmart-p2p-<room>` ; tous les messages (offre, réponse, candidats ICE) sont chiffrés
@@ -2128,7 +2195,7 @@
 
   function drawEx(animate) {
     const words = norm($('q').value).split(/\s+/).filter(Boolean);
-    found = (exItems ?? []).map((l) => ({ l, p: byId.get(l.product_id) }))
+    found = (exItems ?? []).map((l) => ({ l, p: listingProduct(l) }))
       .filter(({ l, p }) => p && p.images[l.image_index] && words.every((w) => p.key.includes(w)));
     const els = found.map(({ l, p }) => exCard(l, p));
     $('grid').replaceChildren(...els);
@@ -2154,11 +2221,11 @@
     info.append(mk('div', 'contact'));
     const acts = mk('div', 'acts');
     if (mine) {
-      const c = collection.find((x) => x.src === src);
-      const edit = mk('button', 'tagbtn ghost', 'Modifier');
+      const c = l.custom_name ? collection.find((x) => x.id === l.product_id) : collection.find((x) => x.src === src);
+      const edit = mk('button', 'tagbtn quiet', 'Modifier');
       edit.disabled = !c;
       edit.onclick = () => openListingSheet(c, l);
-      const del = mk('button', 'tagbtn ghost', 'Retirer');
+      const del = mk('button', 'tagbtn quiet', 'Retirer');
       del.onclick = () => removeMyListing(l, el);
       acts.append(edit, del);
     } else {
@@ -2176,7 +2243,7 @@
     const on = exInterests.has(l.id);
     el.classList.toggle('tagged', on);
     el.querySelector('.ribbon').hidden = !on;
-    const tag = el.querySelector('.tagbtn:not(.ghost)');
+    const tag = el.querySelector('.tagbtn:not(.quiet)');
     if (tag) {
       tag.classList.toggle('on', on);
       tag.setAttribute('aria-pressed', on);
@@ -2242,12 +2309,15 @@
       const btns = mk('div', 'btns');
       btns.append(save, mkBtn('Annuler', '', () => { finish(false); closeSheet(); }));
       $('sheet').addEventListener('close', () => finish(false), { once: true });
+      const move = mk('div', 'btns');
+      if (m?.pseudo) move.append(mkBtn('Transférer vers un autre appareil', '', () => { finish(false); openProfileTransfer(); }));
+      move.append(mkBtn('Récupérer un profil', '', () => { finish(false); openScanner(); }));
       showSheet(
         mk('h2', '', 'Mon profil'),
         mk('p', '', "Le pseudo est visible des autres utilisateurs. Le contact n'est montré qu'aux personnes liées à vos annonces par un intérêt."),
         field('Pseudo (3 à 20 caractères)', pseudo), field('Contact', contact),
-        mk('p', '', 'Votre identité est liée à ce navigateur : vider ses données la fait perdre.'),
-        err, btns,
+        mk('p', '', "Votre identité est liée à ce navigateur : vider ses données la fait perdre. Pour changer de téléphone, transférez le profil tant que l'ancien appareil fonctionne."),
+        err, btns, move,
       );
     });
   }
@@ -2255,7 +2325,7 @@
   // ---- Proposer une figurine à l'échange ou en vente (annonce) ----
   async function openListingSheet(c, existing) {
     if (!c || !(await requireProfile())) return;
-    const p = byId.get(c.id), index = p ? p.images.indexOf(c.src) : -1;
+    const p = c.custom ? { name: c.name } : byId.get(c.id), index = c.custom ? 0 : p ? p.images.indexOf(c.src) : -1;
     if (index < 0) return notice('Annonce impossible', 'Cette image ne fait plus partie du catalogue.');
     existing ??= myListings.get(`${c.id}:${index}`);
     let kind = existing?.kind ?? 'exchange';
@@ -2274,12 +2344,28 @@
     };
     drawKinds();
     const err = mk('p', 'warn'); err.hidden = true;
+    // Figurine perso : la photo (miniature) devient visible des autres utilisateurs, après consentement
+    const consent = mk('input'); consent.type = 'checkbox';
+    const consentField = mk('label', 'check');
+    consentField.append(consent, ' Ma photo (en miniature) sera visible par les autres utilisateurs.');
+    consentField.hidden = !c.custom || !!existing;
     const save = mkBtn(existing ? 'Mettre à jour' : 'Publier', 'primary', async () => {
       const raw = price.value.trim(), n = raw === '' ? null : Number(raw);
       if (kind === 'sale' && n !== null && !(n >= 0 && n <= 99999)) { err.textContent = 'Prix invalide.'; err.hidden = false; return; }
+      if (!consentField.hidden && !consent.checked) { err.textContent = 'Cochez la case pour publier la photo.'; err.hidden = false; return; }
       save.disabled = true; err.hidden = true;
       try {
-        const l = await Exchange.publish({ product_id: c.id, image_index: index, kind, price: n, qty: Number(qty.value), note: note.value.trim() });
+        const extra = {};
+        if (c.custom) {
+          if (!existing) {
+            const blob = await photoStore.get(c.src);
+            if (!blob) throw new Error('Photo introuvable sur cet appareil.');
+            const thumb = await processPhoto(blob, 200, 0.7);
+            extra.thumb = await fileToDataUrl(thumb);
+          }
+          extra.custom_name = c.name;
+        }
+        const l = await Exchange.publish({ product_id: c.id, image_index: index, kind, price: n, qty: Number(qty.value), note: note.value.trim(), ...extra });
         myListings.set(`${c.id}:${index}`, l);
         closeSheet(); refreshListed();
         if (view === 'ex') exItems = null, exView();
@@ -2295,7 +2381,7 @@
     showSheet(
       mk('h2', '', 'Proposer à l\'échange ou en vente'),
       mk('p', '', `${p.name} · vous en avez ${c.qty} dans votre collection, vous pouvez en proposer jusqu'à ${max}.`),
-      kinds, priceField, field("Nombre d'exemplaires proposés", qty), field('Message (optionnel)', note), err, btns,
+      kinds, priceField, field("Nombre d'exemplaires proposés", qty), field('Message (optionnel)', note), consentField, err, btns,
     );
   }
 
@@ -2313,7 +2399,7 @@
   }
 
   function notifItem(n) {
-    const p = byId.get(n.listing?.product_id), src = p?.images[n.listing?.image_index];
+    const p = n.listing && listingProduct(n.listing), src = p?.images[n.listing?.image_index];
     const el = mk('div', 'notif' + (n.read ? '' : ' unread'));
     const body = mk('div', 'body');
     const what = n.listing?.kind === 'sale' ? 'en vente' : "à l'échange";
