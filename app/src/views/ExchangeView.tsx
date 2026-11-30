@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ProductImage } from '@/components/ProductImage'
+import { XIcon } from '@/components/ui/x'
 import { ConfirmDialog, type Confirm } from '@/components/ConfirmDialog'
 import { Pills } from '@/sheets/ExchangeSheets'
 import { matches, words, type Catalog } from '@/lib/catalog'
@@ -102,6 +103,10 @@ export function ExchangeView({ catalog, query, onZoom }: { catalog: Catalog; que
                 <button type="button" aria-label={`Agrandir ${p!.name}`} onClick={() => onZoom(src, p!.name)} className="block w-full bg-muted p-0">
                   <ProductImage src={src} alt={p!.name} />
                 </button>
+                {mine && (
+                  <button type="button" aria-label={`Retirer mon annonce ${p!.name}`} title="Retirer l'annonce" onClick={() => remove(l)}
+                    className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-black/55 text-white"><XIcon size={18} /></button>
+                )}
                 {on && <span className="absolute top-2 left-2 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">Intéressé</span>}
                 <div className="flex flex-1 flex-col gap-1.5 p-3">
                   <div className="line-clamp-2 text-[.9rem] leading-snug font-bold">{p!.name}</div>
@@ -116,7 +121,6 @@ export function ExchangeView({ catalog, query, onZoom }: { catalog: Catalog; que
                     {mine ? (
                       <>
                         <button type="button" disabled={!own} onClick={() => own && useUi.getState().show({ kind: 'listing', c: own, existing: l })} className="h-11 rounded-full border-[1.5px] bg-secondary text-sm font-medium disabled:opacity-45">Modifier</button>
-                        <button type="button" onClick={() => remove(l)} className="h-11 rounded-full border-[1.5px] bg-secondary text-sm font-medium">Retirer</button>
                       </>
                     ) : (
                       <button type="button" aria-pressed={on} onClick={() => tag(l)} className={`h-11 rounded-full border-[1.5px] text-sm font-medium ${on ? 'border-primary bg-primary font-bold text-primary-foreground' : 'bg-secondary'}`}>
