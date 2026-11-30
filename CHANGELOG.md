@@ -2,6 +2,12 @@
 
 Numérotation semver : **majeure** = changement incompatible (format de sauvegarde, de partage), **mineure** = nouvelle fonctionnalité, **correctif** = correction. La version affichée en pied de page vient de `APP_VERSION` dans `index.html` ; la date du catalogue vient de `window.PRODUCTS_META` (`products.js`, généré par `node list-products.mjs`). À chaque livraison : incrémenter `APP_VERSION`, ajouter une entrée ici, puis commiter.
 
+## 2.0.0 - 2026-11-30
+- Version majeure : l'application est désormais la version React du dossier `app/` (Vite, TypeScript, Tailwind v4, shadcn/ui sur Base UI, GSAP, icônes lucide-animated, interface mobile first). Elle remplace l'ancienne appli statique, supprimée du dépôt (consultable dans l'historique git, jusqu'à la 1.10.1).
+- Aucun changement de format ni de base de données : collection, dossiers, wishlist, figurines perso (IndexedDB), sauvegardes, liens de partage (`#c` `#w` `#s` `#t` `#p`) et schéma Supabase sont identiques à la 1.10.1 ; les données existantes sont reprises telles quelles.
+- Publication par GitHub Actions (`.github/workflows/deploy-pages.yml`, Settings > Pages > Source = « GitHub Actions »).
+- Points de la check-list de `app/ARCHITECTURE.md` encore à valider sur un vrai téléphone : glisser-déposer, caméra et scanner, partages, transfert direct, installation PWA.
+
 ## 2.0.0-alpha.3 - 2026-11-30 (appli React, `app/`, pas encore en production)
 - Réécriture de l'application en React (Vite, TypeScript, Tailwind v4, shadcn/ui sur Base UI, GSAP, icônes lucide-animated), interface repensée mobile first : navigation basse (Catalogue, Collection, Wishlist, Échanges), fenêtres en feuilles ancrées en bas, boutons d'image placés de façon cohérente (+ / ✓ en bas à droite, × en haut à droite), sélecteur de quantité pleine largeur.
 - Mêmes fonctionnalités et mêmes données que la 1.10.1 : catalogue, détail, collection (quantités, dossiers, glisser-déposer, sélection), figurines perso, wishlist, sauvegarde par fichier, partages `#c` `#w` `#s`, scanner QR et codes-barres, échanges, intérêts, notifications temps réel, profil et son transfert, transfert direct WebRTC, PWA hors-ligne. Aucun changement de format ni de base : les deux applis peuvent coexister sur la même origine.

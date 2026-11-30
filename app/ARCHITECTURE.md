@@ -2,7 +2,7 @@
 
 Document de référence de la **nouvelle** application (dossier `app/`). Il remplace `../ARCHITECTURE.md` (ancienne appli, sans build) à la bascule. Les comportements fonctionnels y sont repris à l'identique ; ce document décrit ce qui change (pile technique, structure, interface mobile) et renvoie à l'ancien pour le détail des formats.
 
-> État : jalons 1 à 3 écrits (version `2.0.0-alpha.3`). Le typecheck, le lint et le build passent ; la check-list ci-dessous n'a **pas** été déroulée sur un vrai téléphone. Voir « État de validation ».
+> État : version `2.0.0`, jalons 1 à 3 écrits et publiés. Le typecheck, le lint et le build passent ; la check-list ci-dessous n'a **pas** été déroulée sur un vrai téléphone. Voir « État de validation ».
 
 ## Pile technique
 

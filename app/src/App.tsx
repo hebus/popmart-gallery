@@ -23,7 +23,7 @@ import { CollectionView } from '@/views/CollectionView'
 import { DetailView } from '@/views/DetailView'
 import { WishlistView } from '@/views/WishlistView'
 
-const APP_VERSION = '2.0.0-alpha.3'
+const APP_VERSION = '2.0.0'
 interface Animated { startAnimation: () => void; stopAnimation: () => void }
 
 function NavItem({ id, label, count, active, onSelect, Icon, animated }: {
