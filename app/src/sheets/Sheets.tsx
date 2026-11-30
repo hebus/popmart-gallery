@@ -39,7 +39,7 @@ export function Sheets({ cat }: { cat: Catalog }) {
       )
     case 'figure': return <FigureSheet existing={sheet.existing} preset={sheet.preset} />
     case 'backup': return <BackupSheet cat={cat} />
-    case 'askBackup': return <AskBackupSheet backup={sheet.backup} />
+    case 'askBackup': return <AskBackupSheet backup={sheet.backup} note={sheet.note} />
     case 'askImport': return <AskImportSheet items={sheet.items} ignored={sheet.ignored} />
     case 'askWish': return <AskWishSheet items={sheet.items} ignored={sheet.ignored} />
     case 'importShare': return <ImportShareSheet cat={cat} id={sheet.id} keyB64={sheet.key} />
@@ -52,7 +52,7 @@ export function Sheets({ cat }: { cat: Catalog }) {
     case 'profile': return <ProfileSheet cat={cat} done={sheet.done} />
     case 'listing': return <ListingSheet cat={cat} c={sheet.c} existing={sheet.existing} />
     case 'notifications': return <NotificationsSheet cat={cat} />
-    case 'profileTransfer': return <ProfileTransferSheet />
+    case 'profileTransfer': return <ProfileTransferSheet cat={cat} />
     case 'importProfile': return <ImportProfileSheet cat={cat} id={sheet.id} keyB64={sheet.key} />
     case 'directMenu': return <DirectMenuSheet />
     case 'directSend': return <DirectSendSheet cat={cat} />

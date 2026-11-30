@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import qrcode from 'qrcode-generator'
 import { Btn, Btns, BottomSheet, P } from '@/components/BottomSheet'
-import { buildBackup, parseBackupText } from '@/lib/backup'
+import { buildTiered, parseBackupText } from '@/lib/backup'
 import type { Catalog } from '@/lib/catalog'
 import * as Exchange from '@/lib/exchange'
-import { BASE_URL, SHARE_ID_RE, SHARE_KEY_RE, SHARE_MAX_BYTES, SHARE_TIERS, decryptShare, encodeCollection, encryptShare, packShare, tierCost, type ImageRef } from '@/lib/share'
+import { BASE_URL, SHARE_ID_RE, SHARE_KEY_RE, SHARE_TIERS, decryptShare, encodeCollection, encryptShare, type ImageRef } from '@/lib/share'
 import { useStore } from '@/lib/store'
 import { useUi } from '@/lib/ui'
 import { AskBackupSheet } from './BackupSheets'
@@ -53,22 +53,7 @@ export function ShareSheet({ cat }: { cat: Catalog }) {
     const alive = () => { if (ac.signal.aborted) throw ac }
     ;(async () => {
       try {
-        let tier = 0, built, packed
-        for (;;) {
-          const t = SHARE_TIERS[tier]
-          built = await buildBackup(cat, { shrink: true, raw: true, photo: t, onProgress: (i, n) => {
-            alive(); setStage({ t: 'work', text: `Compression des photos${tier ? ` (niveau ${tier + 1}/${SHARE_TIERS.length})` : ''} : ${i}/${n}` })
-          } })
-          alive(); setStage({ t: 'work', text: 'Assemblage…' })
-          packed = await packShare(built.backup)
-          alive()
-          if (packed.length + 28 <= SHARE_MAX_BYTES || tier === SHARE_TIERS.length - 1) break
-          // trop gros : on saute au premier niveau qui devrait tenir
-          const need = (SHARE_MAX_BYTES - 28) / packed.length
-          let next = tier + 1
-          while (next < SHARE_TIERS.length - 1 && tierCost(SHARE_TIERS[next]) > tierCost(SHARE_TIERS[tier]) * need * 0.9) next++
-          tier = next
-        }
+        const { built, packed, tier } = await buildTiered(cat, { onStatus: (text) => setStage({ t: 'work', text }), alive })
         setStage({ t: 'work', text: 'Chiffrement…' })
         const { data, key, bytes } = await encryptShare(packed)
         alive(); setStage({ t: 'work', text: `Envoi (${(bytes / 1048576).toFixed(1)} Mo)…` })

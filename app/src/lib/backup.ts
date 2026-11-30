@@ -1,7 +1,7 @@
 import { norm, type Catalog } from './catalog'
 import { MAX_FOLDER_NAME, MAX_FOLDERS } from './folders'
 import { fileToDataUrl, newId, photoStore, processPhoto } from './photos'
-import { ID_RE } from './share'
+import { ID_RE, SHARE_MAX_BYTES, SHARE_TIERS, packShare, tierCost } from './share'
 import { useStore, type ColItem, type Folder, type WishItem } from './store'
 
 // Sauvegarde par fichier, format v1 : { app, version: 1, exportedAt, count, items: [catalog | custom], wishlist?, folders? }
@@ -15,16 +15,19 @@ export interface PhotoTier { side: number; q: number; type: string }
 
 // shrink : photos ré-encodées (partage en ligne) ; raw : photos en Blob (conteneur binaire) au lieu de data URL ;
 // onProgress(i, n) peut lever pour annuler
-export async function buildBackup(cat: Catalog, { shrink = false, raw = false, photo, onProgress }: {
+export async function buildBackup(cat: Catalog, { shrink = false, raw = false, photo, onProgress, withWishlist = false, skipCustom = false }: {
   shrink?: boolean; raw?: boolean; photo?: PhotoTier; onProgress?: (i: number, n: number) => void
+  withWishlist?: boolean // inclure la wishlist même avec `shrink` (transfert de profil)
+  skipCustom?: boolean // ne pas inclure les figurines perso (trop volumineuses)
 } = {}) {
   const { collection, wishlist, folders } = useStore.getState()
   const P = photo ?? { side: 640, q: 0.7, type: 'image/jpeg' }
   const items: Record<string, unknown>[] = []
   const total = collection.filter((c) => c.custom).length
-  let missing = 0, done = 0
+  let missing = 0, done = 0, skipped = 0
   for (const c of collection) {
     if (c.custom) {
+      if (skipCustom) { skipped++; continue }
       let blob = await photoStore.get(c.src)
       if (!blob) { missing++; continue }
       if (shrink) blob = await processPhoto(blob, P.side, P.q, P.type)
@@ -36,13 +39,40 @@ export async function buildBackup(cat: Catalog, { shrink = false, raw = false, p
         productUrl: p?.url, price: p?.price, currency: p?.currency, quantity: c.qty, folder: c.folder })
     }
   }
-  const wish = shrink ? undefined : wishlist.map((w) => ({ productId: w.id, imageIndex: cat.byId.get(w.id)?.images.indexOf(w.src) ?? -1, image: w.src }))
+  const wish = shrink && !withWishlist ? undefined : wishlist.map((w) => ({ productId: w.id, imageIndex: cat.byId.get(w.id)?.images.indexOf(w.src) ?? -1, image: w.src }))
   const backup = {
     app: BACKUP_APP, version: 1, exportedAt: new Date().toISOString(), count: items.length, items,
     ...(wish ? { wishlist: wish } : {}),
     ...(folders.length ? { folders: folders.map(({ id, name }) => ({ id, name })) } : {}),
   }
-  return { backup: backup as typeof backup & { items: { type: string; photo?: Blob | string }[] }, missing }
+  return { backup: backup as typeof backup & { items: { type: string; photo?: Blob | string }[] }, missing, skipped }
+}
+
+/**
+ * Construit le conteneur binaire d'un partage chiffré : photos ré-encodées au premier niveau (SHARE_TIERS) qui tient sous le plafond
+ * du serveur. `reserve` = octets à garder libres (ex. jetons de session ajoutés ensuite). `tooBig` : même le niveau le plus léger dépasse.
+ */
+export async function buildTiered(cat: Catalog, { withWishlist = false, skipCustom = false, reserve = 0, onStatus, alive }: {
+  withWishlist?: boolean; skipCustom?: boolean; reserve?: number; onStatus?: (text: string) => void; alive?: () => void
+} = {}) {
+  const max = SHARE_MAX_BYTES - 28 - reserve
+  let tier = 0
+  let built: Awaited<ReturnType<typeof buildBackup>>, packed: Uint8Array
+  for (;;) {
+    built = await buildBackup(cat, { shrink: true, raw: true, photo: SHARE_TIERS[tier], withWishlist, skipCustom, onProgress: (i, n) => {
+      alive?.(); onStatus?.(`Compression des photos${tier ? ` (niveau ${tier + 1}/${SHARE_TIERS.length})` : ''} : ${i}/${n}`)
+    } })
+    alive?.(); onStatus?.('Assemblage…')
+    packed = await packShare(built.backup)
+    alive?.()
+    if (packed.length <= max || tier === SHARE_TIERS.length - 1) break
+    // trop gros : on saute directement au premier niveau qui devrait tenir plutôt que de les essayer un par un
+    const need = max / packed.length
+    let next = tier + 1
+    while (next < SHARE_TIERS.length - 1 && tierCost(SHARE_TIERS[next]) > tierCost(SHARE_TIERS[tier]) * need * 0.9) next++
+    tier = next
+  }
+  return { built, packed, tier, tooBig: packed.length > max }
 }
 
 export async function exportBackup(cat: Catalog) {

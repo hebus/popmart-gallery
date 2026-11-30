@@ -3,6 +3,7 @@ import { Download, Upload } from 'lucide-react'
 import { Btn, Btns, BottomSheet, P } from '@/components/BottomSheet'
 import { applyBackup, exportBackup, readBackup, type ParsedBackup } from '@/lib/backup'
 import type { Catalog } from '@/lib/catalog'
+import { reconcileGuard } from '@/lib/exstore'
 import { useStore } from '@/lib/store'
 import { useUi } from '@/lib/ui'
 
@@ -47,7 +48,7 @@ export function BackupSheet({ cat }: { cat: Catalog }) {
 }
 
 // Sauvegarde reçue (fichier, partage chiffré) : collection vide = import direct, sinon Fusionner / Remplacer / Annuler
-export function AskBackupSheet({ backup: b }: { backup: ParsedBackup }) {
+export function AskBackupSheet({ backup: b, note }: { backup: ParsedBackup; note?: string }) {
   const collection = useStore((s) => s.collection)
   const [progress, setProgress] = useState<string | null>(null)
   const [confirmReplace, setConfirmReplace] = useState(false)
@@ -59,9 +60,14 @@ export function AskBackupSheet({ backup: b }: { backup: ParsedBackup }) {
     if (started.current) return
     started.current = true
     setProgress('Préparation…')
-    const r = await applyBackup(b, mode, setProgress)
+    // import d'un profil : les annonces sont déjà celles du profil récupéré, la collection importée ne doit pas les réconcilier
+    if (note) reconcileGuard.enabled = false
+    let r
+    try { r = await applyBackup(b, mode, setProgress) } finally { reconcileGuard.enabled = true }
     ui.setView('mine')
-    if (r.skipped) ui.notice('Import terminé', `${r.imported} élément(s) importé(s). ${r.skipped} ignoré(s) (produit inconnu, photo illisible ou limite atteinte).`)
+    const skipped = r.skipped ? ` ${r.skipped} ignoré(s) (produit inconnu, photo illisible ou limite atteinte).` : ''
+    if (note) ui.notice('Profil récupéré', `${note} ${r.imported} élément(s) importé(s).${skipped}`)
+    else if (r.skipped) ui.notice('Import terminé', `${r.imported} élément(s) importé(s).${skipped}`)
     else ui.show(null)
   }
 

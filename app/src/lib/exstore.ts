@@ -48,6 +48,9 @@ async function reconcile(c: ColItem, removed: boolean) {
   } catch { /* réessayé à la prochaine modification */ }
 }
 
+// Pendant l'import d'un profil, la collection change massivement sans que les annonces (déjà celles du profil récupéré) doivent suivre
+export const reconcileGuard = { enabled: true }
+
 let unsubscribe: (() => void) | null = null
 let watching = false
 
@@ -59,7 +62,7 @@ export async function initExchange(c: Catalog) {
     watching = true
     // retirer une image ou baisser sa quantité réduit ou supprime l'annonce correspondante
     useStore.subscribe((s, prev) => {
-      if (s.collection === prev.collection || !Object.keys(useEx.getState().listings).length) return
+      if (!reconcileGuard.enabled || s.collection === prev.collection || !Object.keys(useEx.getState().listings).length) return
       const now = new Map(s.collection.map((x) => [x.src, x]))
       for (const old of prev.collection) {
         const cur = now.get(old.src)

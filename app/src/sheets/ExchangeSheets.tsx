@@ -5,7 +5,8 @@ import type { Catalog } from '@/lib/catalog'
 import * as Exchange from '@/lib/exchange'
 import { listingKey, listingProduct, refreshBadge, setMyListing, useEx, initExchange } from '@/lib/exstore'
 import { makeThumb, photoStore } from '@/lib/photos'
-import { BASE_URL, SHARE_ID_RE, SHARE_KEY_RE, decryptShare, encryptShare } from '@/lib/share'
+import { buildTiered, parseBackupText, type ParsedBackup } from '@/lib/backup'
+import { BASE_URL, SHARE_ID_RE, SHARE_KEY_RE, SHARE_TIERS, decryptShare, encryptShare, packShare } from '@/lib/share'
 import type { ColItem } from '@/lib/store'
 import { useUi } from '@/lib/ui'
 import { LinkButtons, Qr } from './ShareSheets'
@@ -182,37 +183,59 @@ export function NotificationsSheet({ cat }: { cat: Catalog }) {
 }
 
 const PROFILE_TTL = 5 * 60 * 1000
+const STOP = Symbol('stop')
 
-// Transfert du profil : session chiffrée (clé dans le fragment), valable 5 min. Transfert, pas copie : l'ancien appareil perd sa session.
-export function ProfileTransferSheet() {
+// Transfert complet du profil : session Supabase (donc pseudo, contact, annonces et intérêts, qui sont rattachés au compte) + collection,
+// dossiers, wishlist et figurines perso avec leurs photos. Chiffré (clé dans le fragment), valable 5 min.
+// Transfert, pas copie : l'ancien appareil perd sa session (sa collection locale reste en place).
+export function ProfileTransferSheet({ cat }: { cat: Catalog }) {
   const ui = useUi.getState()
-  const [stage, setStage] = useState<{ t: 'work' } | { t: 'done'; link: string } | { t: 'err'; msg: string } | { t: 'expired' }>({ t: 'work' })
+  type Done = { link: string; count: number; wish: number; folders: number; custom: number; skipped: number; tier: number; mb: string }
+  const [stage, setStage] = useState<{ t: 'work'; text: string } | { t: 'done' } & Done | { t: 'err'; msg: string } | { t: 'expired' }>({ t: 'work', text: 'Préparation du transfert…' })
   useEffect(() => {
     let id: string | null = null, timer = 0, dead = false
     const drop = () => { clearTimeout(timer); if (id) { const i = id; id = null; Exchange.deleteShare(i).catch(() => {}) } }
+    const alive = () => { if (dead) throw STOP }
+    const onStatus = (text: string) => setStage({ t: 'work', text })
     ;(async () => {
       try {
+        // 1) contenu (compression des photos au niveau qui tient) ; on garde de la place pour les jetons ajoutés ensuite
+        let r = await buildTiered(cat, { withWishlist: true, reserve: 4096, onStatus, alive })
+        let skipped = 0
+        if (r.tooBig) { // trop de photos : on transfère le profil et le reste, sans les figurines perso (le transfert direct les emporte en pleine qualité)
+          r = await buildTiered(cat, { withWishlist: true, skipCustom: true, reserve: 4096, onStatus, alive })
+          skipped = r.built.skipped
+        }
+        // 2) jetons frais au dernier moment (l'échéance de 5 min part d'ici)
+        onStatus('Chiffrement…')
         const tokens = await Exchange.exportSession()
-        const plain = new Uint8Array([0, ...new TextEncoder().encode(JSON.stringify({ t: 'profile', exp: Date.now() + PROFILE_TTL, ...tokens }))])
-        const { data, key } = await encryptShare(plain)
+        alive()
+        const packed = await packShare({ ...r.built.backup, profile: { t: 'profile', exp: Date.now() + PROFILE_TTL, ...tokens } })
+        const { data, key, bytes } = await encryptShare(packed)
+        alive(); onStatus(`Envoi (${(bytes / 1048576).toFixed(1)} Mo)…`)
         id = await Exchange.createShare(data)
         if (dead) return drop()
         timer = window.setTimeout(() => { drop(); setStage({ t: 'expired' }) }, PROFILE_TTL)
-        setStage({ t: 'done', link: `${BASE_URL}#t=${id}.${key}` })
-      } catch (e) { drop(); if (!dead) setStage({ t: 'err', msg: (e as Error).message || 'Erreur' }) }
+        const b = r.built.backup as unknown as { wishlist?: unknown[]; folders?: unknown[] }
+        setStage({ t: 'done', link: `${BASE_URL}#t=${id}.${key}`, count: r.built.backup.count, wish: b.wishlist?.length ?? 0, folders: b.folders?.length ?? 0,
+          custom: r.built.backup.items.filter((i) => i.type === 'custom').length, skipped, tier: r.tier, mb: (bytes / 1048576).toFixed(1) })
+      } catch (e) { drop(); if (e !== STOP && !dead) setStage({ t: 'err', msg: (e as Error).message || 'Erreur' }) }
     })()
     return () => { dead = true; drop() } // fermer la fenêtre supprime le partage
-  }, [])
+  }, [cat])
   const close = () => ui.show(null)
   return (
     <BottomSheet open onClose={close} title={stage.t === 'err' ? 'Transfert impossible' : stage.t === 'expired' ? 'Transfert expiré' : 'Transférer mon profil'}>
-      {stage.t === 'work' && <P>Préparation du transfert…</P>}
+      {stage.t === 'work' && <P>{stage.text}</P>}
       {stage.t === 'err' && <P warn>{stage.msg}</P>}
       {stage.t === 'expired' && <P>Le délai de 5 minutes est dépassé. Recommencez si besoin.</P>}
       {stage.t === 'done' && (
         <>
           <P>Sur le nouvel appareil, ouvrez ce QR code avec l'appareil photo ou avec le scanner de l'appli. Valable 5 minutes.</P>
           <Qr link={stage.link} />
+          <P>Transférés avec le profil : {stage.count} élément(s) de collection{stage.custom ? ` (dont ${stage.custom} figurine(s) perso avec photo)` : ''}{stage.folders ? `, ${stage.folders} dossier(s)` : ''}, {stage.wish} souhait(s), et vos annonces et intérêts ({stage.mb} Mo).</P>
+          {stage.tier > 0 && <P>Photos compressées (niveau {stage.tier + 1}/{SHARE_TIERS.length}) pour tenir dans le transfert.</P>}
+          {stage.skipped > 0 && <P warn>{stage.skipped} figurine(s) perso non incluse(s) (trop de photos pour ce transfert) : utilisez le transfert direct ou la sauvegarde par fichier pour les déplacer.</P>}
           <P warn>Ce lien donne accès à votre profil : ne le partagez avec personne. Une fois le profil récupéré, il ne fonctionne plus sur cet appareil.</P>
           <Btns><LinkButtons link={stage.link} title="Mon profil Pop Mart" /></Btns>
         </>
@@ -222,20 +245,27 @@ export function ProfileTransferSheet() {
   )
 }
 
-// Récupération d'un profil transféré (#t=) : remplace la session de cet appareil
+type Tokens = { access_token?: string; refresh_token?: string }
+
+// Récupération d'un profil transféré (#t=) : remplace la session de cet appareil, puis importe la collection, les dossiers, la wishlist
+// et les figurines perso qui l'accompagnent (Fusionner / Remplacer si cet appareil a déjà une collection). Les annonces suivent le compte.
+// Accepte aussi les anciens transferts (session seule).
 export function ImportProfileSheet({ cat, id, keyB64 }: { cat: Catalog; id: string; keyB64: string }) {
   const ui = useUi.getState()
   const [status, setStatus] = useState('Téléchargement…')
-  const [pending, setPending] = useState<{ t: { access_token?: string; refresh_token?: string }; cur: string } | null>(null)
+  const [pending, setPending] = useState<{ t: Tokens; cur: string; backup: ParsedBackup | null } | null>(null)
   const ran = useRef(false)
-  const apply = async (t: { access_token?: string; refresh_token?: string }) => {
+  const apply = async (t: Tokens, backup: ParsedBackup | null) => {
     setPending(null); setStatus('Récupération du profil…')
     try {
       const me = await Exchange.importSession(t)
       Exchange.deleteShare(id).catch(() => {})
       useEx.setState({ listings: {} })
-      initExchange(cat)
-      ui.notice('Profil récupéré', me?.pseudo ? `Bienvenue, ${me.pseudo}. Vos annonces et notifications sont de nouveau accessibles.` : "Profil récupéré, mais aucun pseudo n'est encore défini : ouvrez « Mon profil ».")
+      await initExchange(cat) // recharge profil, annonces, notifications
+      const who = me?.pseudo ? `Bienvenue, ${me.pseudo}. Vos annonces et notifications sont de nouveau accessibles.` : "Profil récupéré, mais aucun pseudo n'est encore défini : ouvrez « Mon profil »."
+      const has = backup && (backup.catalog.length || backup.custom.length || backup.wish?.length || backup.folders.length)
+      if (has) ui.show({ kind: 'askBackup', backup: backup!, note: who }) // l'import de la collection se termine par le message « Profil récupéré »
+      else ui.notice('Profil récupéré', who)
     } catch (e) { ui.notice('Récupération impossible', (e as Error).message || 'Lien invalide') }
   }
   useEffect(() => {
@@ -248,12 +278,15 @@ export function ImportProfileSheet({ cat, id, keyB64 }: { cat: Catalog; id: stri
         try { data = await Exchange.getShare(id) } catch { throw new Error('Impossible de joindre le serveur (hors ligne ?).') }
         if (!data) throw new Error('Ce transfert a expiré ou a été annulé.')
         setStatus('Déchiffrement…')
-        let t
-        try { t = JSON.parse(await decryptShare(data, keyB64)) } catch { throw new Error('Lien invalide ou altéré.') }
-        if (t?.t !== 'profile' || !(t.exp > Date.now())) throw new Error("Ce transfert a expiré (5 minutes). Recommencez depuis l'ancien appareil.")
+        let text: string, obj: { t?: string; exp?: number; profile?: { t?: string; exp?: number } & Tokens } & Tokens
+        try { text = await decryptShare(data, keyB64); obj = JSON.parse(text) } catch { throw new Error('Lien invalide ou altéré.') }
+        // nouveau format : sauvegarde + clé `profile` ; ancien format : l'objet est directement le profil
+        const prof = obj?.t === 'profile' ? obj : obj?.profile
+        if (prof?.t !== 'profile' || !((prof.exp ?? 0) > Date.now())) throw new Error("Ce transfert a expiré (5 minutes). Recommencez depuis l'ancien appareil.")
+        const backup = Array.isArray((obj as { items?: unknown }).items) ? parseBackupText(cat, text) : null
         const cur = await Exchange.loadMe().catch(() => null)
-        if (cur?.pseudo) return setPending({ t, cur: cur.pseudo }) // confirmation avant de remplacer un profil existant
-        await apply(t)
+        if (cur?.pseudo) return setPending({ t: prof, cur: cur.pseudo, backup }) // confirmation avant de remplacer un profil existant
+        await apply(prof, backup)
       } catch (e) { ui.notice('Récupération impossible', (e as Error).message || 'Lien invalide') }
     })()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -262,8 +295,8 @@ export function ImportProfileSheet({ cat, id, keyB64 }: { cat: Catalog; id: stri
       {pending ? (
         <>
           <P warn>Cet appareil a déjà le profil « {pending.cur} ». Le remplacer par le profil transféré ?</P>
-          <P>Ses annonces restent en ligne mais ne seront plus modifiables d'ici.</P>
-          <Btns><Btn primary onClick={() => apply(pending.t)}>Remplacer</Btn><Btn onClick={() => ui.show(null)}>Annuler</Btn></Btns>
+          <P>Ses annonces restent en ligne mais ne seront plus modifiables d'ici. La collection reçue vous sera ensuite proposée en Fusionner / Remplacer.</P>
+          <Btns><Btn primary onClick={() => apply(pending.t, pending.backup)}>Remplacer</Btn><Btn onClick={() => ui.show(null)}>Annuler</Btn></Btns>
         </>
       ) : <P>{status}</P>}
     </BottomSheet>

@@ -10,7 +10,7 @@ export type Sheet =
   | { kind: 'notice'; title: string; text: string }
   | { kind: 'figure'; existing?: ColItem; preset?: string }
   | { kind: 'backup' }
-  | { kind: 'askBackup'; backup: ParsedBackup }
+  | { kind: 'askBackup'; backup: ParsedBackup; note?: string }
   | { kind: 'askImport'; items: ImageRef[]; ignored: number }
   | { kind: 'askWish'; items: ImageRef[]; ignored: number }
   | { kind: 'importShare'; id: string; key: string }

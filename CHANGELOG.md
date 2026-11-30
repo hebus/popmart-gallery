@@ -2,6 +2,12 @@
 
 Numérotation semver : **majeure** = changement incompatible (format de sauvegarde, de partage), **mineure** = nouvelle fonctionnalité, **correctif** = correction. La version affichée en pied de page vient de `APP_VERSION` dans `index.html` ; la date du catalogue vient de `window.PRODUCTS_META` (`products.js`, généré par `node list-products.mjs`). À chaque livraison : incrémenter `APP_VERSION`, ajouter une entrée ici, puis commiter.
 
+## 2.1.0 - 2026-11-30
+- Transfert de profil complet : « Transférer vers un autre appareil » emporte désormais, avec la session (pseudo, contact, annonces, intérêts, notifications, qui sont rattachés au compte), la **collection** (quantités, dossiers), la **wishlist** et les **figurines perso avec leurs photos**. Sur le nouvel appareil, le profil est récupéré puis la collection est importée (direct si elle est vide, sinon Fusionner / Remplacer). Les photos sont compressées au niveau qui tient dans le plafond de 6 Mo du partage ; si c'est encore trop, les figurines perso sont laissées de côté avec un message (le transfert direct les emporte en pleine qualité). Les anciens liens de transfert (session seule) restent lisibles. Format : sauvegarde v1 + clé `profile` dans le conteneur chiffré v2.
+- Pendant l'import d'un profil, la réconciliation annonce/quantité est suspendue : la collection importée ne supprime pas les annonces du profil récupéré.
+- Miniatures des figurines perso proposées à l'échange : WebP (repli JPEG sur Safari) et jusqu'à 640 px au lieu de 200 px, régénérées à chaque mise à jour de l'annonce. Base : `listings_thumb_check` accepte JPEG et WebP (migration `thumb_allow_webp`).
+- Filtres « Mes annonces » et « Mes intérêts » de l'onglet Échanges : icônes animées ; croix pour retirer sa propre annonce.
+
 ## 2.0.0 - 2026-11-30
 - Version majeure : l'application est désormais la version React du dossier `app/` (Vite, TypeScript, Tailwind v4, shadcn/ui sur Base UI, GSAP, icônes lucide-animated, interface mobile first). Elle remplace l'ancienne appli statique, supprimée du dépôt (consultable dans l'historique git, jusqu'à la 1.10.1).
 - Aucun changement de format ni de base de données : collection, dossiers, wishlist, figurines perso (IndexedDB), sauvegardes, liens de partage (`#c` `#w` `#s` `#t` `#p`) et schéma Supabase sont identiques à la 1.10.1 ; les données existantes sont reprises telles quelles.
