@@ -6,7 +6,7 @@ Numérotation semver : **majeure** = changement incompatible (format de sauvegar
 - Réécriture de l'application en React (Vite, TypeScript, Tailwind v4, shadcn/ui sur Base UI, GSAP, icônes lucide-animated), interface repensée mobile first : navigation basse (Catalogue, Collection, Wishlist, Échanges), fenêtres en feuilles ancrées en bas, boutons d'image placés de façon cohérente (+ / ✓ en bas à droite, × en haut à droite), sélecteur de quantité pleine largeur.
 - Mêmes fonctionnalités et mêmes données que la 1.10.1 : catalogue, détail, collection (quantités, dossiers, glisser-déposer, sélection), figurines perso, wishlist, sauvegarde par fichier, partages `#c` `#w` `#s`, scanner QR et codes-barres, échanges, intérêts, notifications temps réel, profil et son transfert, transfert direct WebRTC, PWA hors-ligne. Aucun changement de format ni de base : les deux applis peuvent coexister sur la même origine.
 - Plus aucun CDN (GSAP, Supabase, QR, jsQR, ZXing et polices sont dans le build) ; service worker généré au build avec la liste exacte des fichiers.
-- Ajout de `.github/workflows/deploy-pages.yml` (build à chaque push ; publication seulement si la variable de dépôt `PAGES_DEPLOY` vaut `true`) ; `update-catalog.yml` relance ce workflow après un commit de catalogue.
+- Ajout de `.github/workflows/deploy-pages.yml` (build à chaque push, publication sur Pages à chaque push sur `main`) ; `update-catalog.yml` relance ce workflow après un commit de catalogue.
 - Statut : build, typecheck et lint passent ; la check-list de `app/ARCHITECTURE.md` reste à dérouler sur un vrai téléphone avant la bascule (procédure dans `app/README.md`).
 
 ## 1.10.1 - 2026-11-30

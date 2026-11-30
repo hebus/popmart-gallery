@@ -1,9 +1,8 @@
 # Construit l'application React (dossier app/) et la publie sur GitHub Pages.
 #
-# - Le job « build » tourne toujours (push sur main, pull request, lancement manuel) : il sert d'intégration continue
-#   (typecheck + build). Rien n'est publié tant que la variable de dépôt PAGES_DEPLOY n'est pas « true ».
-# - Le job « deploy » ne tourne que si PAGES_DEPLOY = true : à activer au moment de la bascule (voir app/README.md, « Bascule »).
-#   Prérequis : Settings > Pages > Source = « GitHub Actions ».
+# - Le job « build » tourne toujours (push sur main, pull request, lancement manuel) : typecheck, build, lint.
+# - Le job « deploy » publie le résultat à chaque push sur main et à chaque lancement manuel (jamais sur une pull request).
+#   Prérequis : Settings > Pages > Source = « GitHub Actions » (tant que ce n'est pas réglé, ce job échoue).
 # - Un push fait par GITHUB_TOKEN (catalogue hebdomadaire) ne déclenche pas ce workflow : update-catalog.yml le relance explicitement.
 name: Build et publication de l'appli
 
@@ -53,7 +52,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.event_name != 'pull_request' && vars.PAGES_DEPLOY == 'true'
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

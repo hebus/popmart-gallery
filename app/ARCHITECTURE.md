@@ -94,7 +94,7 @@ npm run build      # tsc -b + vite build -> app/dist
 npm run lint       # oxlint (des avertissements react/* subsistent, sans erreur)
 ```
 
-- **CI/CD** : `.github/workflows/deploy-pages.yml` construit l'appli à chaque push sur `main` touchant `app/**` ou le catalogue (et sur les pull requests : typecheck, build, lint). La **publication** n'a lieu que si la variable de dépôt `PAGES_DEPLOY` vaut `true` (voir `README.md`, « Bascule »).
+- **CI/CD** : `.github/workflows/deploy-pages.yml` construit l'appli à chaque push sur `main` touchant `app/**` ou le catalogue (et sur les pull requests : typecheck, build, lint). La **publication** (job `deploy`) a lieu à chaque push sur `main` et à chaque lancement manuel, jamais sur une pull request ; elle suppose *Settings > Pages > Source = GitHub Actions* (voir `README.md`, « Bascule »).
 - `.github/workflows/update-catalog.yml` met à jour le catalogue chaque dimanche ; comme son push est fait par `GITHUB_TOKEN` (qui ne déclenche pas d'autre workflow), il relance explicitement `deploy-pages.yml` (`gh workflow run`).
 
 ## État de validation

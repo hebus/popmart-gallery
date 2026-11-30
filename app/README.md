@@ -22,19 +22,14 @@ Ajouter une icône animée : `npx shadcn@latest add "https://lucide-animated.com
 
 ## Bascule : mettre la nouvelle appli en production
 
-L'ancienne appli a été **supprimée du dépôt** : tant que les étapes 2 et 3 ne sont pas faites, GitHub Pages (encore en mode « branche `main` ») n'a plus d'`index.html` à la racine et le site public ne répond plus. Faire ces deux étapes **tout de suite**. Le workflow `Build et publication de l'appli` ne publie rien tant que `PAGES_DEPLOY` n'est pas `true`.
+L'ancienne appli a été **supprimée du dépôt** : tant que l'étape 2 n'est pas faite, GitHub Pages (encore en mode « branche `main` ») n'a plus d'`index.html` à la racine et le site public ne répond plus. Faire les étapes 2 et 3 **tout de suite**.
 
 1. **Valider** : dérouler la check-list de [`ARCHITECTURE.md`](./ARCHITECTURE.md), en particulier sur un vrai téléphone (glisser-déposer, caméra, partages, transfert direct, installation PWA). Deux applis servies sur la même origine partagent `localStorage`, IndexedDB et le compte Supabase : les données existantes sont reprises telles quelles.
 2. **Pages** : *Settings > Pages > Build and deployment > Source = GitHub Actions*.
-3. **Activer la publication** : *Settings > Secrets and variables > Actions > Variables > New repository variable* : `PAGES_DEPLOY` = `true`.
-4. **Publier** : *Actions > Build et publication de l'appli > Run workflow* (ou un push sur `main` touchant `app/**`). Vérifier `https://hebus.github.io/popmart-gallery/` (version en pied de page, installation PWA, `sw.js` actif). Le nouveau service worker remplace l'ancien (même URL `./sw.js`) et supprime ses caches `popmart-*` ; une visite en ligne suffit.
-5. **Nettoyage** : fait (ancienne appli supprimée ; `products.json`, `products.js`, `list-products.mjs`, `catalog-merge.mjs`, `scripts/catalog-unchanged.mjs` et `supabase/` sont conservés : l'appli et le workflow du catalogue en dépendent). `scripts/make-icons.mjs` écrit dans `app/public/icons/`. Reste à passer `APP_VERSION` à `2.0.0` (avec son entrée de CHANGELOG) une fois la check-list validée.
+3. **Publier** : *Actions > Build et publication de l'appli > Run workflow* (ou un push sur `main` touchant `app/**`). Vérifier `https://hebus.github.io/popmart-gallery/` (version en pied de page, installation PWA, `sw.js` actif). Le nouveau service worker remplace l'ancien (même URL `./sw.js`) et supprime ses caches `popmart-*` ; une visite en ligne suffit.
+4. **Nettoyage** : fait (ancienne appli supprimée ; `products.json`, `products.js`, `list-products.mjs`, `catalog-merge.mjs`, `scripts/catalog-unchanged.mjs` et `supabase/` sont conservés : l'appli et le workflow du catalogue en dépendent). `scripts/make-icons.mjs` écrit dans `app/public/icons/`. Reste à passer `APP_VERSION` à `2.0.0` (avec son entrée de CHANGELOG) une fois la check-list validée.
 
-**Retour arrière** : restaurer l'ancienne appli depuis l'historique git (`git revert` du commit de suppression, ou `git checkout <commit-avant> -- index.html exchange.js sw.js manifest.webmanifest icons`), puis *Settings > Pages > Source = Deploy from a branch* (`main`, `/ (root)`) et `PAGES_DEPLOY` = `false`.
-
-### Pourquoi une variable `PAGES_DEPLOY` ?
-
-Le job de publication échoue tant que la source de Pages n'est pas « GitHub Actions ». La variable évite des exécutions en échec avant la bascule, tout en gardant le build comme garde-fou sur chaque push et pull request.
+**Retour arrière** : restaurer l'ancienne appli depuis l'historique git (`git revert` du commit de suppression, ou `git checkout <commit-avant> -- index.html exchange.js sw.js manifest.webmanifest icons`), puis *Settings > Pages > Source = Deploy from a branch* (`main`, `/ (root)`).
 
 ### Catalogue hebdomadaire et publication
 
