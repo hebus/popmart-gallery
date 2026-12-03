@@ -1,3 +1,4 @@
+import { t as tg } from '@/i18n'
 import { barcodesOf, type Catalog } from './catalog'
 import { P2P_RE } from './p2p'
 import { decodeCollection } from './share'
@@ -27,11 +28,11 @@ export async function importFromText(cat: Catalog, text: string) {
   const wm = /#w=([A-Za-z0-9_-]+)/.exec(text)
   const cm = /#c=([A-Za-z0-9_-]+)/.exec(text)
   try {
-    if (!wm && !cm) throw new Error('Lien invalide')
+    if (!wm && !cm) throw new Error(tg('share.invalidLink'))
     const { items, ignored } = await decodeCollection(cat, (wm ?? cm)![1])
     ui.show({ kind: wm ? 'askWish' : 'askImport', items, ignored })
   } catch (e) {
-    ui.notice('Import impossible', (e as Error).message || 'Lien invalide')
+    ui.notice(tg('backup.importFailed'), (e as Error).message || tg('share.invalidLink'))
   }
 }
 

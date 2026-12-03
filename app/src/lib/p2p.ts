@@ -1,3 +1,4 @@
+import { t as tg } from '@/i18n'
 import { buildBackup } from './backup'
 import type { Catalog } from './catalog'
 import * as Exchange from './exchange'
@@ -35,11 +36,11 @@ async function open(key: CryptoKey, str: unknown): Promise<Msg | null> { // null
   } catch { return null }
 }
 
-export const directUnavailable = () => !Exchange.configured ? "Le service de mise en relation (Supabase) n'est pas configuré."
-  : !window.RTCPeerConnection || !crypto.subtle ? 'Ce navigateur ne permet pas la connexion directe entre appareils.'
-  : !navigator.onLine ? "Hors ligne : le transfert direct a besoin d'internet pour mettre les deux appareils en relation." : ''
+export const directUnavailable = () => !Exchange.configured ? tg('err.p2p.notConfigured')
+  : !window.RTCPeerConnection || !crypto.subtle ? tg('err.p2p.browser')
+  : !navigator.onLine ? tg('err.p2p.offline') : ''
 
-const closedErr = () => new Error("L'autre appareil s'est déconnecté avant la fin du transfert.")
+const closedErr = () => new Error(tg('err.p2p.closed'))
 export const pct = (n: number, total: number) => `${Math.floor((n * 100) / total)} %`
 
 /** role 'send' : attend le « hello » puis envoie l'offre ; 'recv' : dit « hello » puis répond. Résout quand le canal de données est ouvert. */
@@ -67,7 +68,7 @@ export async function connect(role: 'send' | 'recv', room: string, keyB64: strin
     const makePc = () => {
       pc = new RTCPeerConnection({ iceServers: ICE })
       pc.onicecandidate = (e) => { if (e.candidate) send({ t: 'ice', c: e.candidate.toJSON() }) }
-      pc.onconnectionstatechange = () => { if (pc?.connectionState === 'failed') fail(new Error('Connexion directe impossible : appareils sur des réseaux différents ou réseau filtré ? Essayez sur le même Wi-Fi, ou utilisez le partage par lien.')) }
+      pc.onconnectionstatechange = () => { if (pc?.connectionState === 'failed') fail(new Error(tg('err.p2p.failed'))) }
       pc.ondatachannel = (e) => hook(e.channel)
       return pc
     }
@@ -76,8 +77,8 @@ export async function connect(role: 'send' | 'recv', room: string, keyB64: strin
       if (!m || settled) return
       if (role === 'send' && m.t === 'hello' && !started) {
         started = true
-        onState('Appareil détecté, connexion…')
-        arm(WAIT_LINK, 'La connexion directe a échoué (délai dépassé).')
+        onState(tg('err.p2p.detected'))
+        arm(WAIT_LINK, tg('err.p2p.timeout'))
         const p = makePc()
         hook(p.createDataChannel('popmart', { ordered: true }))
         await p.setLocalDescription(await p.createOffer())
@@ -85,8 +86,8 @@ export async function connect(role: 'send' | 'recv', room: string, keyB64: strin
       } else if (role === 'recv' && m.t === 'offer' && !started) {
         started = true
         clearInterval(helloTimer)
-        onState('Connexion…')
-        arm(WAIT_LINK, 'La connexion directe a échoué (délai dépassé).')
+        onState(tg('direct.connecting'))
+        arm(WAIT_LINK, tg('err.p2p.timeout'))
         const p = makePc()
         await p.setRemoteDescription(m.sdp!)
         await flushIce()
@@ -103,13 +104,13 @@ export async function connect(role: 'send' | 'recv', room: string, keyB64: strin
     signal.addEventListener('abort', onAbort, { once: true })
     chan.ready.then(() => {
       if (role === 'recv') {
-        onState("Recherche de l'autre appareil…")
-        arm(WAIT_LINK, "L'autre appareil ne répond pas. Vérifiez qu'il affiche toujours le QR code.")
+        onState(tg('err.p2p.searching'))
+        arm(WAIT_LINK, tg('err.p2p.noAnswer'))
         send({ t: 'hello' })
         helloTimer = window.setInterval(() => send({ t: 'hello' }), 2500) // le « hello » n'est pas mis en file : on le répète
       } else {
-        onState("En attente de l'autre appareil…")
-        arm(WAIT_PEER, "Aucun appareil ne s'est connecté (5 minutes écoulées).")
+        onState(tg('err.p2p.waiting'))
+        arm(WAIT_PEER, tg('err.p2p.nobody'))
       }
     }).catch(fail)
   })
@@ -122,7 +123,7 @@ export async function sendAll(cat: Catalog, dc: RTCDataChannel, { signal, onPrep
   const alive = () => { if (signal.aborted) throw P2P_CANCELLED; if (dc.readyState !== 'open') throw closedErr() }
   const { backup } = await buildBackup(cat, { raw: true, onProgress: (i, n) => { alive(); onPrepare(i, n) } })
   const plain = await packShare(backup)
-  if (plain.length > MAX_BYTES) throw new Error(`Collection trop volumineuse pour le transfert direct (${Math.round(plain.length / 1048576)} Mo, maximum ${MAX_BYTES / 1048576} Mo).`)
+  if (plain.length > MAX_BYTES) throw new Error(tg('err.p2p.tooBig', { mb: Math.round(plain.length / 1048576), max: MAX_BYTES / 1048576 }))
   alive()
   const ack = new Promise<boolean>((resolve, reject) => {
     dc.onmessage = (e) => { try { const m = typeof e.data === 'string' && JSON.parse(e.data); if (m?.t === 'ack') resolve(m.ok !== false) } catch { /* ignoré */ } }
@@ -143,8 +144,8 @@ export async function sendAll(cat: Catalog, dc: RTCDataChannel, { signal, onPrep
     if (p !== last) { last = p; onProgress(Math.min(off + CHUNK, plain.length), plain.length) }
   }
   dc.send(JSON.stringify({ t: 'end' }))
-  const ok = await Promise.race([ack, new Promise<never>((_, rej) => setTimeout(() => rej(new Error("Pas d'accusé de réception de l'autre appareil : vérifiez qu'il a bien reçu la collection.")), WAIT_ACK))])
-  if (!ok) throw new Error("L'autre appareil n'a pas pu lire les données reçues.")
+  const ok = await Promise.race([ack, new Promise<never>((_, rej) => setTimeout(() => rej(new Error(tg('err.p2p.noAck'))), WAIT_ACK))])
+  if (!ok) throw new Error(tg('err.p2p.unreadable'))
   return plain.length
 }
 
@@ -160,24 +161,24 @@ export function receiveAll(dc: RTCDataChannel, { signal, onProgress }: { signal:
       if (finished) return
       if (typeof e.data === 'string') {
         let m: { t?: string; size?: number }
-        try { m = JSON.parse(e.data) } catch { return fail(new Error('Transfert invalide.')) }
+        try { m = JSON.parse(e.data) } catch { return fail(new Error(tg('err.invalidTransfer'))) }
         if (m?.t === 'start') {
-          if (size >= 0 || !Number.isInteger(m.size) || m.size! < 7 || m.size! > MAX_BYTES) return fail(new Error('Transfert invalide ou trop volumineux.'))
+          if (size >= 0 || !Number.isInteger(m.size) || m.size! < 7 || m.size! > MAX_BYTES) return fail(new Error(tg('err.p2p.invalidOrBig')))
           size = m.size!
         } else if (m?.t === 'end') {
-          if (size < 0 || got !== size) return fail(new Error('Transfert incomplet.'))
+          if (size < 0 || got !== size) return fail(new Error(tg('err.p2p.incomplete')))
           finished = true
           const ack = (ok: boolean) => { try { dc.send(JSON.stringify({ t: 'ack', ok })) } catch { /* fermé */ } }
           try {
             const plain = new Uint8Array(await new Blob(chunks).arrayBuffer())
-            if (plain[0] !== 2) throw new Error('Transfert invalide.')
+            if (plain[0] !== 2) throw new Error(tg('err.invalidTransfer'))
             resolve({ text: await unpackShare(plain), ack })
           } catch (err) { ack(false); reject(err) }
         }
       } else {
-        if (size < 0) return fail(new Error('Transfert invalide.'))
+        if (size < 0) return fail(new Error(tg('err.invalidTransfer')))
         got += (e.data as ArrayBuffer).byteLength
-        if (got > size) return fail(new Error('Transfert invalide.'))
+        if (got > size) return fail(new Error(tg('err.invalidTransfer')))
         chunks.push(e.data as ArrayBuffer)
         const p = Math.floor((got * 100) / size)
         if (p !== last) { last = p; onProgress(got, size) }

@@ -6,12 +6,14 @@ import { MAX_CUSTOM } from '@/lib/backup'
 import { newId, photoStore, processPhoto, storageError } from '@/lib/photos'
 import { useStore, type ColItem } from '@/lib/store'
 import { useUi } from '@/lib/ui'
+import { useT } from '@/i18n'
 
 const field = 'h-12 w-full rounded-[14px] border-[1.5px] bg-card px-4 text-base outline-none focus:ring-2 focus:ring-ring'
 
 // Ajout / modification d'une figurine perso (absente du catalogue) : photo (appareil ou galerie), nom, note, quantité.
 // La photo reste sur l'appareil : réduite à 1024 px et ré-encodée (EXIF et GPS supprimés).
 export function FigureSheet({ existing, preset = '' }: { existing?: ColItem; preset?: string }) {
+  const { t } = useT()
   const [name, setName] = useState(existing?.name ?? preset)
   const [note, setNote] = useState(existing?.note ?? '')
   const [qty, setQty] = useState(String(existing?.qty ?? 1))
@@ -33,7 +35,7 @@ export function FigureSheet({ existing, preset = '' }: { existing?: ColItem; pre
       const b = await processPhoto(f)
       setBlob(b)
       setPreview(URL.createObjectURL(b))
-    } catch (e) { setErr((e as Error).message || 'Impossible de lire cette photo.') }
+    } catch (e) { setErr((e as Error).message || t('figure.cannotRead')) }
     setBusy(false)
   }
 
@@ -56,38 +58,38 @@ export function FigureSheet({ existing, preset = '' }: { existing?: ColItem; pre
 
   if (!existing && useStore.getState().collection.filter((c) => c.custom).length >= MAX_CUSTOM) {
     return (
-      <BottomSheet open onClose={close} title="Limite atteinte">
-        <P>Vous ne pouvez pas ajouter plus de {MAX_CUSTOM} figurines perso.</P>
-        <Btns><Btn primary onClick={close}>Fermer</Btn></Btns>
+      <BottomSheet open onClose={close} title={t('folder.limit.title')}>
+        <P>{t('figure.limit.text', { max: MAX_CUSTOM })}</P>
+        <Btns><Btn primary onClick={close}>{t('common.close')}</Btn></Btns>
       </BottomSheet>
     )
   }
 
   return (
-    <BottomSheet open onClose={close} title={existing ? 'Modifier ma figurine' : 'Ajouter une figurine'}>
+    <BottomSheet open onClose={close} title={existing ? t('figure.editTitle') : t('col.addFigure')}>
       {/* aperçu carré cliquable : ouvre l'appareil photo, même si une photo est déjà visible */}
-      <button type="button" aria-label="Prendre une photo" onClick={() => cam.current?.click()}
+      <button type="button" aria-label={t('figure.takePhoto')} onClick={() => cam.current?.click()}
         className="relative aspect-square w-[min(100%,240px)] self-center overflow-hidden rounded-2xl bg-muted text-sm text-muted-foreground">
-        {preview ? <img src={preview} alt="Aperçu" className="size-full object-cover" />
+        {preview ? <img src={preview} alt={t('figure.preview')} className="size-full object-cover" />
           : existing ? <ProductImage src={existing.src} alt={existing.name} className="size-full" />
-          : <span className="flex flex-col gap-1.5 p-3"><b className="text-base text-foreground">Aucune photo</b>Touchez pour prendre une photo</span>}
+          : <span className="flex flex-col gap-1.5 p-3"><b className="text-base text-foreground">{t('figure.noPhoto')}</b>{t('figure.tapToShoot')}</span>}
         <span className="absolute right-2 bottom-2 flex size-11 items-center justify-center rounded-full bg-primary text-primary-foreground"><Camera size={22} /></span>
       </button>
       <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onFile(e.currentTarget)} />
       <input ref={gal} type="file" accept="image/*" hidden onChange={(e) => onFile(e.currentTarget)} />
-      <Btns><Btn onClick={() => gal.current?.click()}><ImageIcon size={20} /> Galerie</Btn></Btns>
-      <label className="grid gap-1 text-sm font-medium">Nom (obligatoire)
-        <input className={field} maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex. Molly édition limitée" />
+      <Btns><Btn onClick={() => gal.current?.click()}><ImageIcon size={20} /> {t('figure.gallery')}</Btn></Btns>
+      <label className="grid gap-1 text-sm font-medium">{t('figure.name')}
+        <input className={field} maxLength={80} value={name} onChange={(e) => setName(e.target.value)} placeholder={t('figure.namePlaceholder')} />
       </label>
-      <label className="grid gap-1 text-sm font-medium">Note
-        <input className={field} maxLength={140} value={note} onChange={(e) => setNote(e.target.value)} placeholder="Série, état, où vous l'avez trouvée… (optionnel)" />
+      <label className="grid gap-1 text-sm font-medium">{t('figure.note')}
+        <input className={field} maxLength={140} value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('figure.notePlaceholder')} />
       </label>
-      <label className="grid gap-1 text-sm font-medium">Quantité
+      <label className="grid gap-1 text-sm font-medium">{t('figure.qty')}
         <input className={field} type="number" min={1} max={99} step={1} inputMode="numeric" value={qty} onChange={(e) => setQty(e.target.value)} />
       </label>
-      <P>La photo reste sur cet appareil. Elle n'est envoyée (en miniature) que si vous proposez cette figurine à l'échange, après votre accord. Vider les données du site la supprime.</P>
+      <P>{t('figure.privacy')}</P>
       {err && <P warn>{err}</P>}
-      <Btns><Btn primary disabled={!canSave} onClick={save}>{existing ? 'Enregistrer' : 'Ajouter'}</Btn><Btn onClick={close}>Annuler</Btn></Btns>
+      <Btns><Btn primary disabled={!canSave} onClick={save}>{existing ? t('common.save') : t('figure.add')}</Btn><Btn onClick={close}>{t('common.cancel')}</Btn></Btns>
     </BottomSheet>
   )
 }

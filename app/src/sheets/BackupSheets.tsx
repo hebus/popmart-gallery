@@ -6,9 +6,11 @@ import type { Catalog } from '@/lib/catalog'
 import { reconcileGuard } from '@/lib/exstore'
 import { useStore } from '@/lib/store'
 import { useUi } from '@/lib/ui'
+import { useT } from '@/i18n'
 
 // Fenêtre « Sauvegarde » : exporter / importer un fichier (seul moyen de transférer les figurines perso avec photos)
 export function BackupSheet({ cat }: { cat: Catalog }) {
+  const { t } = useT()
   const collection = useStore((s) => s.collection)
   const [status, setStatus] = useState('')
   const [busy, setBusy] = useState(false)
@@ -20,26 +22,26 @@ export function BackupSheet({ cat }: { cat: Catalog }) {
     const f = file.current?.files?.[0]
     if (file.current) file.current.value = ''
     if (!f) return
-    setStatus('Lecture du fichier…')
+    setStatus(t('backup.reading'))
     try { ui.show({ kind: 'askBackup', backup: await readBackup(cat, f) }) }
-    catch (e) { ui.notice('Import impossible', (e as Error).message || 'Fichier illisible.') }
+    catch (e) { ui.notice(t('backup.importFailed'), (e as Error).message || t('backup.unreadable')) }
   }
   const exp = async () => {
-    setBusy(true); setStatus('Préparation du fichier…')
+    setBusy(true); setStatus(t('backup.preparing'))
     try {
       const { count, missing } = await exportBackup(cat)
-      setStatus(`Fichier téléchargé (${count} élément(s)).` + (missing ? ` ${missing} photo(s) introuvable(s) ignorée(s).` : ''))
-    } catch (e) { setStatus(`Export impossible (${(e as Error)?.name || 'erreur'}).`) }
+      setStatus(t('backup.downloaded', { n: count }) + (missing ? ' ' + t('backup.missingPhotos', { n: missing }) : ''))
+    } catch (e) { setStatus(t('backup.exportFailed', { name: (e as Error)?.name || t('backup.errorWord') })) }
     setBusy(false)
   }
   return (
-    <BottomSheet open onClose={() => ui.show(null)} title="Sauvegarde de la collection">
-      <P>Un seul fichier avec vos images, vos quantités, votre wishlist et vos figurines perso (photos incluses). Importez-le sur un autre appareil ou après avoir vidé les données du navigateur.</P>
-      <P>{nCustom ? `${collection.length} élément(s), dont ${nCustom} figurine(s) perso avec photo.` : `${collection.length} élément(s).`}</P>
+    <BottomSheet open onClose={() => ui.show(null)} title={t('backup.title')}>
+      <P>{t('backup.intro')}</P>
+      <P>{nCustom ? t('backup.summaryCustom', { items: t('common.items', { n: collection.length }), n: nCustom }) : t('backup.summary', { items: t('common.items', { n: collection.length }) })}</P>
       <Btns>
-        <Btn primary disabled={busy} onClick={exp}><Download size={20} /> Exporter</Btn>
-        <Btn onClick={() => file.current?.click()}><Upload size={20} /> Importer</Btn>
-        <Btn onClick={() => ui.show(null)}>Fermer</Btn>
+        <Btn primary disabled={busy} onClick={exp}><Download size={20} /> {t('backup.export')}</Btn>
+        <Btn onClick={() => file.current?.click()}><Upload size={20} /> {t('backup.import')}</Btn>
+        <Btn onClick={() => ui.show(null)}>{t('common.close')}</Btn>
       </Btns>
       <input ref={file} type="file" accept=".json,application/json" hidden onChange={onFile} />
       {status && <P>{status}</P>}
@@ -49,6 +51,7 @@ export function BackupSheet({ cat }: { cat: Catalog }) {
 
 // Sauvegarde reçue (fichier, partage chiffré) : collection vide = import direct, sinon Fusionner / Remplacer / Annuler
 export function AskBackupSheet({ backup: b, note }: { backup: ParsedBackup; note?: string }) {
+  const { t } = useT()
   const collection = useStore((s) => s.collection)
   const [progress, setProgress] = useState<string | null>(null)
   const [confirmReplace, setConfirmReplace] = useState(false)
@@ -59,35 +62,35 @@ export function AskBackupSheet({ backup: b, note }: { backup: ParsedBackup; note
   const run = async (mode: 'merge' | 'replace') => {
     if (started.current) return
     started.current = true
-    setProgress('Préparation…')
+    setProgress(t('backup.preparingShort'))
     // import d'un profil : les annonces sont déjà celles du profil récupéré, la collection importée ne doit pas les réconcilier
     if (note) reconcileGuard.enabled = false
     let r
     try { r = await applyBackup(b, mode, setProgress) } finally { reconcileGuard.enabled = true }
     ui.setView('mine')
-    const skipped = r.skipped ? ` ${r.skipped} ignoré(s) (produit inconnu, photo illisible ou limite atteinte).` : ''
-    if (note) ui.notice('Profil récupéré', `${note} ${r.imported} élément(s) importé(s).${skipped}`)
-    else if (r.skipped) ui.notice('Import terminé', `${r.imported} élément(s) importé(s).${skipped}`)
+    const skipped = r.skipped ? t('backup.skipped', { n: r.skipped }) : ''
+    if (note) ui.notice(t('backup.profileRecovered'), `${note} ${t('backup.imported', { n: r.imported })}${skipped}`)
+    else if (r.skipped) ui.notice(t('backup.importDone'), `${t('backup.imported', { n: r.imported })}${skipped}`)
     else ui.show(null)
   }
 
   // collection vide : import direct, sans question
   useEffect(() => { if (total && !useStore.getState().collection.length) run('replace') }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (progress) return <BottomSheet open onClose={() => {}} title="Import en cours…"><P>{progress}</P></BottomSheet>
-  if (!total) return <BottomSheet open onClose={() => ui.show(null)} title="Sauvegarde vide"><P>Aucun élément reconnu dans ce fichier.</P><Btns><Btn primary onClick={() => ui.show(null)}>Fermer</Btn></Btns></BottomSheet>
+  if (progress) return <BottomSheet open onClose={() => {}} title={t('backup.importing')}><P>{progress}</P></BottomSheet>
+  if (!total) return <BottomSheet open onClose={() => ui.show(null)} title={t('backup.emptyTitle')}><P>{t('backup.emptyText')}</P><Btns><Btn primary onClick={() => ui.show(null)}>{t('common.close')}</Btn></Btns></BottomSheet>
   if (!collection.length) return null
 
-  const info = `${b.catalog.length} image(s) du catalogue · ${b.custom.length} figurine(s) perso` + (b.wish?.length ? ` · ${b.wish.length} souhait(s)` : '') + (b.folders.length ? ` · ${b.folders.length} dossier(s)` : '') + (b.ignored ? ` · ${b.ignored} ignoré(s)` : '')
+  const info = [t('backup.info.catalog', { n: b.catalog.length }), t('backup.custom', { n: b.custom.length }), b.wish?.length ? t('backup.info.wish', { n: b.wish.length }) : '', b.folders.length ? t('backup.info.folders', { n: b.folders.length }) : '', b.ignored ? t('backup.info.ignored', { n: b.ignored }) : ''].filter(Boolean).join(' · ')
   return (
-    <BottomSheet open onClose={() => ui.show(null)} title="Sauvegarde reçue">
+    <BottomSheet open onClose={() => ui.show(null)} title={t('backup.received')}>
       <P>{info}</P>
-      <P>Votre collection contient déjà {collection.length} élément(s). Fusionner conserve vos quantités actuelles.</P>
-      {confirmReplace && <P warn>Remplacer toute votre collection ({collection.length} élément(s)) par cette sauvegarde ?</P>}
+      <P>{t('backup.alreadyHas', { items: t('common.items', { n: collection.length }) })}</P>
+      {confirmReplace && <P warn>{t('backup.confirmReplace', { items: t('common.items', { n: collection.length }) })}</P>}
       <Btns>
-        {!confirmReplace && <Btn primary onClick={() => run('merge')}>Fusionner</Btn>}
-        <Btn onClick={() => (confirmReplace ? run('replace') : setConfirmReplace(true))}>{confirmReplace ? 'Oui, remplacer' : 'Remplacer'}</Btn>
-        <Btn onClick={() => ui.show(null)}>Annuler</Btn>
+        {!confirmReplace && <Btn primary onClick={() => run('merge')}>{t('backup.merge')}</Btn>}
+        <Btn onClick={() => (confirmReplace ? run('replace') : setConfirmReplace(true))}>{confirmReplace ? t('backup.yesReplace') : t('backup.replace')}</Btn>
+        <Btn onClick={() => ui.show(null)}>{t('common.cancel')}</Btn>
       </Btns>
     </BottomSheet>
   )

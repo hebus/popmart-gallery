@@ -1,3 +1,4 @@
+import { t as tg } from '@/i18n'
 import type { Catalog } from './catalog'
 import { fileToDataUrl } from './photos'
 
@@ -32,7 +33,7 @@ export async function inflate(bytes: Uint8Array, max = MAX_PAYLOAD) {
     const { done, value } = await reader.read()
     if (done) break
     size += value.length
-    if (size > max) { reader.cancel(); throw new Error('Charge utile trop volumineuse') }
+    if (size > max) { reader.cancel(); throw new Error(tg('err.payloadTooBig')) }
     parts.push(value)
   }
   return new Blob(parts as BlobPart[]).text()
@@ -58,15 +59,15 @@ export async function encodeCollection(cat: Catalog, items: ImageRef[]) {
 
 // La charge utile vient de l'extérieur : tout est validé
 export async function decodeCollection(cat: Catalog, payload: string) {
-  if (!/^[zr][A-Za-z0-9_-]+$/.test(payload) || payload.length > MAX_PAYLOAD) throw new Error('Lien invalide')
+  if (!/^[zr][A-Za-z0-9_-]+$/.test(payload) || payload.length > MAX_PAYLOAD) throw new Error(tg('share.invalidLink'))
   const bytes = b64.dec(payload.slice(1))
   let text: string
   if (payload[0] === 'z') {
-    if (typeof DecompressionStream === 'undefined') throw new Error('Navigateur non compatible')
+    if (typeof DecompressionStream === 'undefined') throw new Error(tg('err.browserIncompatible'))
     text = await inflate(bytes)
   } else text = new TextDecoder().decode(bytes)
   const [version, ...parts] = text.split('|')
-  if (version !== '1') throw new Error('Version de partage non supportée')
+  if (version !== '1') throw new Error(tg('err.shareVersion'))
   const items: ImageRef[] = [], seen = new Set<string>()
   let ignored = 0
   for (const part of parts.slice(0, 2000)) {
@@ -108,14 +109,14 @@ export async function packShare(backup: { items: { type: string; photo?: Blob | 
 }
 
 export async function unpackShare(plain: Uint8Array) {
-  const bad = () => new Error('Partage non reconnu')
+  const bad = () => new Error(tg('err.shareUnknown'))
   if (plain.length < 6) throw bad()
   const comp = plain[1], n = new DataView(plain.buffer, plain.byteOffset + 2, 4).getUint32(0)
   if (n > plain.length - 6) throw bad()
   const body = plain.subarray(6, 6 + n)
   let text: string
   if (comp === 1) {
-    if (typeof DecompressionStream === 'undefined') throw new Error('Navigateur non compatible avec ce partage.')
+    if (typeof DecompressionStream === 'undefined') throw new Error(tg('err.browserIncompatibleShare'))
     text = await inflate(body, SHARE_MAX_PLAIN)
   } else if (comp === 0) text = new TextDecoder().decode(body)
   else throw bad()
@@ -141,26 +142,26 @@ export async function encryptShare(plain: Uint8Array) {
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain as BufferSource))
   const out = new Uint8Array(12 + ct.length)
   out.set(iv); out.set(ct, 12)
-  if (out.length > SHARE_MAX_BYTES) throw Object.assign(new Error(`Collection trop volumineuse pour un partage en ligne (${(out.length / 1048576).toFixed(1)} Mo, maximum ${SHARE_MAX_BYTES / 1048576} Mo)`), { tooBig: true })
+  if (out.length > SHARE_MAX_BYTES) throw Object.assign(new Error(tg('err.shareTooBig', { mb: (out.length / 1048576).toFixed(1), max: SHARE_MAX_BYTES / 1048576 })), { tooBig: true })
   return { data: b64.enc(out), key: b64.enc(new Uint8Array(await crypto.subtle.exportKey('raw', key))), bytes: out.length }
 }
 
 export async function decryptShare(data: string, keyB64: string) {
-  if (typeof data !== 'string' || !/^[A-Za-z0-9_-]+$/.test(data) || data.length > 8500000 || !SHARE_KEY_RE.test(keyB64)) throw new Error('Lien invalide')
+  if (typeof data !== 'string' || !/^[A-Za-z0-9_-]+$/.test(data) || data.length > 8500000 || !SHARE_KEY_RE.test(keyB64)) throw new Error(tg('share.invalidLink'))
   const bytes = b64.dec(data)
-  if (bytes.length < 29) throw new Error('Lien invalide')
+  if (bytes.length < 29) throw new Error(tg('share.invalidLink'))
   let plain: Uint8Array
   try {
     const key = await crypto.subtle.importKey('raw', b64.dec(keyB64) as BufferSource, { name: 'AES-GCM' }, false, ['decrypt'])
     plain = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.subarray(0, 12) }, key, bytes.subarray(12)))
-  } catch { throw new Error('Lien invalide ou altéré : impossible de déchiffrer ce partage.') }
+  } catch { throw new Error(tg('err.shareTampered')) }
   if (plain[0] === 1) {
-    if (typeof DecompressionStream === 'undefined') throw new Error('Navigateur non compatible avec ce partage.')
+    if (typeof DecompressionStream === 'undefined') throw new Error(tg('err.browserIncompatibleShare'))
     return inflate(plain.subarray(1), SHARE_MAX_PLAIN)
   }
   if (plain[0] === 2) return unpackShare(plain)
   if (plain[0] === 0) return new TextDecoder().decode(plain.subarray(1))
-  throw new Error('Partage non reconnu')
+  throw new Error(tg('err.shareUnknown'))
 }
 
 // Niveaux de compression des photos du partage (du plus fin au plus léger)

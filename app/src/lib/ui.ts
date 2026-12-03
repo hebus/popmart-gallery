@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import type { ParsedBackup } from './backup'
 import type { ImageRef } from './share'
 import type { ColItem } from './store'
+import { t as tg } from '@/i18n'
 
 export type View = 'all' | 'mine' | 'wish' | 'ex'
 
@@ -68,7 +69,7 @@ export const useUi = create<Ui>((set, get) => ({
 }))
 
 /** Demande un nom de dossier (prérempli) ; résout null si on annule. */
-export const askFolderName = (initial: string, title = 'Nom du dossier', cta = 'Créer') =>
+export const askFolderName = (initial: string, title = tg('folder.nameLabel'), cta = tg('folder.create')) =>
   new Promise<string | null>((resolve) => {
     useUi.getState().show({ kind: 'folderName', initial, title, cta, done: (n) => { useUi.getState().show(null); resolve(n) } })
   })

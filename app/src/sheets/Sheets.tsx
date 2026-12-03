@@ -1,6 +1,7 @@
 import { Btn, Btns, BottomSheet, P } from '@/components/BottomSheet'
 import type { Catalog } from '@/lib/catalog'
 import { useUi } from '@/lib/ui'
+import { useT } from '@/i18n'
 import { AskBackupSheet, BackupSheet } from './BackupSheets'
 import { DirectMenuSheet, DirectReceiveSheet, DirectSendSheet } from './DirectSheets'
 import { ImportProfileSheet, ListingSheet, NotificationsSheet, ProfileSheet, ProfileTransferSheet } from './ExchangeSheets'
@@ -11,22 +12,24 @@ import { AskImportSheet, AskWishSheet, ImportShareSheet, ShareSheet, WishShareSh
 
 // Code-barres absent du catalogue : écran lisible (code en grand, cause probable, actions)
 function UnknownBarcode({ code }: { code: string }) {
+  const { t } = useT()
   const ui = useUi.getState()
   return (
-    <BottomSheet open onClose={() => ui.show(null)} title="Produit introuvable">
+    <BottomSheet open onClose={() => ui.show(null)} title={t('barcode.title')}>
       <div className="rounded-[14px] border-2 border-dashed border-primary p-3 text-center font-mono text-2xl font-bold tracking-wider">{code}</div>
-      <P warn>Ce code-barres n'est pas dans le catalogue de l'appli.</P>
-      <P>Pop Mart ne renseigne pas toujours le code-barres sur popmart.com (produit à venir, tirage au sort, nouveauté). Cherchez la figurine par son nom, ou ajoutez-la vous-même avec une photo depuis l'onglet Collection.</P>
+      <P warn>{t('barcode.notInCatalog')}</P>
+      <P>{t('barcode.why')}</P>
       <Btns>
-        <Btn primary onClick={() => ui.show({ kind: 'scanner' })}>Scanner un autre code</Btn>
-        <Btn onClick={() => { ui.search(''); setTimeout(() => document.getElementById('q')?.focus(), 50) }}>Chercher par nom</Btn>
-        <Btn onClick={() => ui.show(null)}>Fermer</Btn>
+        <Btn primary onClick={() => ui.show({ kind: 'scanner' })}>{t('barcode.scanAgain')}</Btn>
+        <Btn onClick={() => { ui.search(''); setTimeout(() => document.getElementById('q')?.focus(), 50) }}>{t('barcode.searchByName')}</Btn>
+        <Btn onClick={() => ui.show(null)}>{t('common.close')}</Btn>
       </Btns>
     </BottomSheet>
   )
 }
 
 export function Sheets({ cat }: { cat: Catalog }) {
+  const { t } = useT()
   const sheet = useUi((s) => s.sheet)
   if (!sheet) return null
   switch (sheet.kind) {
@@ -34,7 +37,7 @@ export function Sheets({ cat }: { cat: Catalog }) {
       return (
         <BottomSheet open onClose={() => useUi.getState().show(null)} title={sheet.title}>
           <P>{sheet.text}</P>
-          <Btns><Btn primary onClick={() => useUi.getState().show(null)}>Fermer</Btn></Btns>
+          <Btns><Btn primary onClick={() => useUi.getState().show(null)}>{t('common.close')}</Btn></Btns>
         </BottomSheet>
       )
     case 'figure': return <FigureSheet existing={sheet.existing} preset={sheet.preset} />

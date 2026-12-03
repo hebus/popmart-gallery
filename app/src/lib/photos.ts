@@ -1,9 +1,10 @@
+import { t as tg } from '@/i18n'
 // Photos des figurines perso : blobs dans IndexedDB (clé = uuid), jamais envoyées sur le réseau.
 const urls = new Map<string, Promise<string | null>>()
 let dbp: Promise<IDBDatabase> | null = null
 
 const open = () => (dbp ??= new Promise<IDBDatabase>((res, rej) => {
-  if (!window.indexedDB) return rej(new Error('IndexedDB indisponible'))
+  if (!window.indexedDB) return rej(new Error(tg('err.idb')))
   const r = indexedDB.open('popmart', 1)
   r.onupgradeneeded = () => r.result.createObjectStore('photos')
   r.onsuccess = () => res(r.result)
@@ -16,7 +17,7 @@ async function tx<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBReq
     const t = db.transaction('photos', mode)
     const req = fn(t.objectStore('photos'))
     t.oncomplete = () => res(req?.result)
-    t.onerror = t.onabort = () => rej(t.error ?? new Error('Stockage impossible'))
+    t.onerror = t.onabort = () => rej(t.error ?? new Error(tg('err.storage')))
   })
 }
 
@@ -69,8 +70,8 @@ export const fileToDataUrl = (blob: Blob) => new Promise<string>((res, rej) => {
 // Réduit à 1024 px et ré-encode : supprime aussi les métadonnées EXIF (dont le GPS).
 // type : WebP préféré pour le partage ; repli JPEG si le navigateur ne sait pas l'encoder (Safari).
 export async function processPhoto(file: Blob, maxSide = 1024, quality = 0.82, type = 'image/jpeg'): Promise<Blob> {
-  if (file.type && !file.type.startsWith('image/')) throw new Error("Ce fichier n'est pas une image.")
-  if (file.size > 25 * 1024 * 1024) throw new Error('Image trop volumineuse (25 Mo maximum).')
+  if (file.type && !file.type.startsWith('image/')) throw new Error(tg('err.notImage'))
+  if (file.size > 25 * 1024 * 1024) throw new Error(tg('err.imageTooBig'))
   let bmp: ImageBitmap | HTMLImageElement
   try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }) }
   catch {
@@ -79,7 +80,7 @@ export async function processPhoto(file: Blob, maxSide = 1024, quality = 0.82, t
       i.onload = () => { URL.revokeObjectURL(u); res(i) }
       i.onerror = () => { URL.revokeObjectURL(u); rej(new Error()) }
       i.src = u
-    }).catch(() => { throw new Error("Format d'image non supporté par ce navigateur (essayez en JPEG ou PNG).") })
+    }).catch(() => { throw new Error(tg('err.imageFormat')) })
   }
   const w = 'naturalWidth' in bmp ? bmp.naturalWidth : bmp.width, h = 'naturalHeight' in bmp ? bmp.naturalHeight : bmp.height
   const k = Math.min(1, maxSide / Math.max(w, h))
@@ -92,7 +93,7 @@ export async function processPhoto(file: Blob, maxSide = 1024, quality = 0.82, t
   const toBlob = (t: string) => new Promise<Blob | null>((res) => c.toBlob(res, t, quality))
   let blob = await toBlob(type)
   if (blob && blob.type !== type) blob = await toBlob('image/jpeg')
-  if (!blob) throw new Error('Impossible de traiter cette image.')
+  if (!blob) throw new Error(tg('err.imageProcess'))
   return blob
 }
 
@@ -107,13 +108,13 @@ export async function makeThumb(photo: Blob): Promise<string> {
     const url = await fileToDataUrl(await processPhoto(photo, side, q, 'image/webp'))
     if (url.length <= THUMB_MAX_CHARS && /^data:image\/(jpeg|webp);base64,/.test(url)) return url
   }
-  throw new Error('Photo trop détaillée pour être publiée en miniature.')
+  throw new Error(tg('err.thumbTooDetailed'))
 }
 
 export function storageError(e: unknown) {
   const x = e as { name?: string; message?: string }
-  const detail = `${x?.name || 'Erreur'}${x?.message ? ': ' + x.message : ''}`
-  if (x?.name === 'QuotaExceededError') return `Stockage de l'appareil plein : libérez de l'espace puis réessayez. (${detail})`
-  if (/IndexedDB|SecurityError|InvalidStateError|UnknownError|mutation/i.test(detail)) return `Le navigateur bloque le stockage des photos (navigation privée ou stockage désactivé pour ce site ?). (${detail})`
-  return `Impossible d'enregistrer la photo. (${detail})`
+  const detail = `${x?.name || tg('err.errorWord')}${x?.message ? ': ' + x.message : ''}`
+  if (x?.name === 'QuotaExceededError') return tg('err.storageFull', { detail })
+  if (/IndexedDB|SecurityError|InvalidStateError|UnknownError|mutation/i.test(detail)) return tg('err.storageBlocked', { detail })
+  return tg('err.storageSave', { detail })
 }

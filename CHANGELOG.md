@@ -2,6 +2,11 @@
 
 Numérotation semver : **majeure** = changement incompatible (format de sauvegarde, de partage), **mineure** = nouvelle fonctionnalité, **correctif** = correction. La version affichée en pied de page vient de `APP_VERSION` dans `index.html` ; la date du catalogue vient de `window.PRODUCTS_META` (`products.js`, généré par `node list-products.mjs`). À chaque livraison : incrémenter `APP_VERSION`, ajouter une entrée ici, puis commiter.
 
+## 2.2.0 - 2026-12-03
+- Interface multilingue (français et anglais) : sélecteur de langue (menu shadcn avec icône) dans l'en-tête, à côté du profil et des notifications, choix mémorisé (`popmart-lang`), langue du navigateur par défaut (français si elle n'est pas gérée). Dates et prix suivent la langue ; `<html lang>` aussi.
+- Mise en oeuvre maison, sans dépendance : dictionnaires `app/src/i18n/fr.ts` (source) et `en.ts` (typé sur `fr.ts` : une traduction manquante fait échouer `tsc`), hook `useT()` dans les composants, `t()` hors composants, pluriels `_one` / `_other`. Voir `app/ARCHITECTURE.md`.
+- Hors périmètre : noms de produits du catalogue (issus de popmart.com), pseudos, messages et noms de figurines saisis par les utilisateurs. Aucun changement de format ni de base.
+
 ## 2.1.0 - 2026-11-30
 - Transfert de profil complet : « Transférer vers un autre appareil » emporte désormais, avec la session (pseudo, contact, annonces, intérêts, notifications, qui sont rattachés au compte), la **collection** (quantités, dossiers), la **wishlist** et les **figurines perso avec leurs photos**. Sur le nouvel appareil, le profil est récupéré puis la collection est importée (direct si elle est vide, sinon Fusionner / Remplacer). Les photos sont compressées au niveau qui tient dans le plafond de 6 Mo du partage ; si c'est encore trop, les figurines perso sont laissées de côté avec un message (le transfert direct les emporte en pleine qualité). Les anciens liens de transfert (session seule) restent lisibles. Format : sauvegarde v1 + clé `profile` dans le conteneur chiffré v2.
 - Pendant l'import d'un profil, la réconciliation annonce/quantité est suspendue : la collection importée ne supprime pas les annonces du profil récupéré.

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ComponentType, type Ref } from 'react'
-import { Library, ScanLine, Store } from 'lucide-react'
+import { Languages, Library, ScanLine, Store } from 'lucide-react'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { BellIcon } from '@/components/ui/bell'
 import { UserIcon } from '@/components/ui/user'
 import { HeartIcon } from '@/components/ui/heart'
@@ -18,12 +19,13 @@ import { Sheets } from '@/sheets/Sheets'
 import { loadCatalog, type Catalog, type Product } from '@/lib/catalog'
 import { useStore } from '@/lib/store'
 import { cn } from '@/lib/utils'
+import { fmtDate, LANGS, useHtmlLang, useLang, useT, type Lang } from '@/i18n'
 import { CatalogView, Empty } from '@/views/CatalogView'
 import { CollectionView } from '@/views/CollectionView'
 import { DetailView } from '@/views/DetailView'
 import { WishlistView } from '@/views/WishlistView'
 
-const APP_VERSION = '2.1.0'
+const APP_VERSION = '2.2.0'
 interface Animated { startAnimation: () => void; stopAnimation: () => void }
 
 function NavItem({ id, label, count, active, onSelect, Icon, animated }: {
@@ -49,6 +51,8 @@ function NavItem({ id, label, count, active, onSelect, Icon, animated }: {
 }
 
 export default function App() {
+  const { t, lang } = useT()
+  useHtmlLang()
   const [catalog, setCatalog] = useState<Catalog | null>(null)
   const [error, setError] = useState(false)
   const view = useUi((u) => u.view)
@@ -81,8 +85,8 @@ export default function App() {
   const back = () => { openProduct(null); requestAnimationFrame(() => { scrollTo({ top: scroll.current }); fx.slideIn(document.getElementById('main')!, -30) }) }
   const onZoom = (src: string, alt: string) => setZoom({ src, alt })
 
-  if (error) return <Empty title="Catalogue indisponible">Impossible de charger le catalogue. Vérifiez la connexion puis rechargez.</Empty>
-  if (!catalog) return <div className="grid min-h-dvh place-items-center text-muted-foreground">Chargement…</div>
+  if (error) return <Empty title={t('app.catalogDown.title')}>{t('app.catalogDown.text')}</Empty>
+  if (!catalog) return <div className="grid min-h-dvh place-items-center text-muted-foreground">{t('app.loading')}</div>
 
   const m = catalog.meta
   return (
@@ -90,36 +94,47 @@ export default function App() {
       <header id="topbar" className="sticky top-0 z-10 transform-gpu will-change-transform -mx-4 border-b bg-background px-4 pt-[max(12px,env(safe-area-inset-top))] pb-3">
         <div className="mb-2.5 flex items-center justify-between">
           <h1 className="m-0 font-heading text-2xl font-extrabold tracking-tight sm:text-[1.75rem]">Pop Mart</h1>
-          {Exchange.configured && (
-            <div className="flex items-center gap-2">
-              <button id="profileBtn" type="button" aria-label="Mon profil" title="Mon profil" onClick={() => useUi.getState().show({ kind: 'profile' })}
-                className="flex size-11 items-center justify-center rounded-full border-[1.5px] bg-card"><UserIcon size={20} /></button>
-              <button id="bell" type="button" aria-label={unread ? `Notifications (${unread} non lues)` : 'Notifications'} title="Notifications" onClick={() => useUi.getState().show({ kind: 'notifications' })}
-                className="relative flex size-11 items-center justify-center rounded-full border-[1.5px] bg-card">
-                <BellIcon ref={bell} size={20} />
+          <div className="flex items-center gap-2">
+            <DropdownMenu>
+              <DropdownMenuTrigger aria-label={t('lang.label')} title={t('lang.label')}
+                className="flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] bg-card px-4 text-base font-bold uppercase">
+                <Languages size={22} />{lang}
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" sideOffset={8} className="w-auto min-w-52 p-1.5">
+                <DropdownMenuRadioGroup value={lang} onValueChange={(v) => useLang.getState().setLang(v as Lang)}>
+                  {(Object.keys(LANGS) as Lang[]).map((l) => <DropdownMenuRadioItem key={l} value={l} className="min-h-12 rounded-lg pr-10 pl-3 text-base">{LANGS[l]}</DropdownMenuRadioItem>)}
+                </DropdownMenuRadioGroup>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            {Exchange.configured && <>
+              <button id="profileBtn" type="button" aria-label={t('app.profile')} title={t('app.profile')} onClick={() => useUi.getState().show({ kind: 'profile' })}
+                className="flex size-12 items-center justify-center rounded-full border-[1.5px] bg-card"><UserIcon size={22} /></button>
+              <button id="bell" type="button" aria-label={unread ? t('app.notificationsUnread', { n: unread }) : t('app.notifications')} title={t('app.notifications')} onClick={() => useUi.getState().show({ kind: 'notifications' })}
+                className="relative flex size-12 items-center justify-center rounded-full border-[1.5px] bg-card">
+                <BellIcon ref={bell} size={22} />
                 {unread > 0 && <span id="bellBadge" className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[.7rem] font-bold text-white">{unread > 99 ? '99+' : unread}</span>}
               </button>
-            </div>
-          )}
+            </>}
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <div className="relative min-w-0 flex-1">
             <SearchIcon size={20} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted-foreground" />
             <input
               id="q" type="search" value={input} onChange={(e) => { setInput(e.target.value); openProduct(null) }}
-              placeholder="Nom ou code-barres" aria-label="Rechercher" autoComplete="off" enterKeyHint="search"
+              placeholder={t('search.placeholder')} aria-label={t('search.label')} autoComplete="off" enterKeyHint="search"
               className="h-12 w-full rounded-[14px] border-[1.5px] bg-card pr-12 pl-11 text-base outline-none focus:border-transparent focus:ring-2 focus:ring-ring"
             />
             {input && (
-              <button type="button" aria-label="Effacer la recherche" onClick={() => { setInput(''); openProduct(null) }} className="absolute top-1/2 right-1 flex size-11 -translate-y-1/2 items-center justify-center text-muted-foreground"><XIcon size={18} /></button>
+              <button type="button" aria-label={t('common.clearSearch')} onClick={() => { setInput(''); openProduct(null) }} className="absolute top-1/2 right-1 flex size-11 -translate-y-1/2 items-center justify-center text-muted-foreground"><XIcon size={18} /></button>
             )}
           </div>
-          <button id="scanBtn" type="button" aria-label="Scanner un code-barres ou un QR code" title="Scanner" onClick={() => useUi.getState().show({ kind: 'scanner' })}
+          <button id="scanBtn" type="button" aria-label={t('scan.label')} title={t('scan.title')} onClick={() => useUi.getState().show({ kind: 'scanner' })}
             className="flex size-12 shrink-0 items-center justify-center rounded-[14px] border-[1.5px] bg-card"><ScanLine size={22} /></button>
         </div>
       </header>
 
-      {offline && <p role="status" className="mt-2.5 rounded-xl bg-muted px-3 py-2 text-[.8rem]">Hors ligne : le catalogue et la collection restent disponibles.</p>}
+      {offline && <p role="status" className="mt-2.5 rounded-xl bg-muted px-3 py-2 text-[.8rem]">{t('offline.notice')}</p>}
 
       <main id="main">
         {product ? <DetailView product={product} onBack={back} onZoom={onZoom} flyTarget={() => document.getElementById('nav-mine')} />
@@ -127,19 +142,19 @@ export default function App() {
           : view === 'mine' ? <CollectionView catalog={catalog} query={query} onZoom={onZoom} onBrowse={() => select('all')} />
           : view === 'wish' ? <WishlistView catalog={catalog} query={query} onZoom={onZoom} />
           : Exchange.configured ? <ExchangeView catalog={catalog} query={query} onZoom={onZoom} />
-          : <Empty title="Échanges indisponibles">Le service d'échanges n'est pas configuré.</Empty>}
+          : <Empty title={t('exchange.unavailable.title')}>{t('exchange.unavailable.text')}</Empty>}
       </main>
 
       <footer id="ver" className="px-4 pt-2 pb-6 text-center text-xs text-muted-foreground">
-        Version {APP_VERSION}{m.generatedAt && ` · catalogue du ${new Date(m.generatedAt).toLocaleDateString('fr-FR')} (${m.count} produits)`}
+        {t('footer.version', { version: APP_VERSION })}{m.generatedAt && t('footer.catalog', { date: fmtDate(m.generatedAt, { dateStyle: 'short' }), n: m.count ?? 0 })}
       </footer>
 
-      <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-20 border-t bg-background pb-[env(safe-area-inset-bottom)]">
+      <nav aria-label={t('nav.main')} className="fixed inset-x-0 bottom-0 z-20 border-t bg-background pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto flex max-w-[960px]">
-          <NavItem id="all" label="Catalogue" active={!product && view === 'all'} onSelect={select} Icon={Store} animated={false} />
-          <NavItem id="mine" label="Collection" count={colCount} active={view === 'mine' && !product} onSelect={select} Icon={Library} animated={false} />
-          <NavItem id="wish" label="Wishlist" count={wishCount} active={view === 'wish' && !product} onSelect={select} Icon={HeartIcon} animated />
-          <NavItem id="ex" label="Échanges" active={view === 'ex' && !product} onSelect={select} Icon={SendIcon} animated />
+          <NavItem id="all" label={t('nav.catalog')} active={!product && view === 'all'} onSelect={select} Icon={Store} animated={false} />
+          <NavItem id="mine" label={t('nav.collection')} count={colCount} active={view === 'mine' && !product} onSelect={select} Icon={Library} animated={false} />
+          <NavItem id="wish" label={t('nav.wishlist')} count={wishCount} active={view === 'wish' && !product} onSelect={select} Icon={HeartIcon} animated />
+          <NavItem id="ex" label={t('nav.exchanges')} active={view === 'ex' && !product} onSelect={select} Icon={SendIcon} animated />
         </div>
       </nav>
 

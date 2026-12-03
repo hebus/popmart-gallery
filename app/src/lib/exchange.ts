@@ -1,3 +1,4 @@
+import { t as tg } from '@/i18n'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 
 // Couche données Supabase (échanges, intérêts, notifications, partages chiffrés, canal temps réel). Aucune UI ici.
@@ -29,7 +30,7 @@ export const getMe = () => me
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const check = <T = any>({ data, error }: { data: T; error: { code?: string; message: string } | null }): T => {
-  if (error) throw Object.assign(new Error(error.code === '23505' ? 'Ce pseudo est déjà pris.' : error.message), { code: error.code })
+  if (error) throw Object.assign(new Error(error.code === '23505' ? tg('err.pseudoTaken') : error.message), { code: error.code })
   return data
 }
 
@@ -43,7 +44,7 @@ async function ensureUser() {
   const u = await sessionUser()
   if (u) return u
   const { data, error } = await sb().auth.signInAnonymously()
-  if (error || !data.user) throw new Error('Impossible de créer le compte anonyme (activé dans Supabase ?).')
+  if (error || !data.user) throw new Error(tg('err.anonAccount'))
   return data.user
 }
 
@@ -60,8 +61,8 @@ export async function saveProfile(pseudo: string, contact: string) {
   const u = await ensureUser()
   pseudo = String(pseudo).trim()
   contact = String(contact ?? '').trim()
-  if (!/^[A-Za-z0-9_.-]{3,20}$/.test(pseudo)) throw new Error('Pseudo : 3 à 20 caractères (lettres, chiffres, _ . -).')
-  if (contact.length > 120) throw new Error('Contact : 120 caractères maximum.')
+  if (!/^[A-Za-z0-9_.-]{3,20}$/.test(pseudo)) throw new Error(tg('err.pseudoFormat'))
+  if (contact.length > 120) throw new Error(tg('err.contactMax'))
   const existing = check(await sb().from('profiles').select('id').eq('id', u.id).maybeSingle())
   if (existing) check(await sb().from('profiles').update({ pseudo }).eq('id', u.id))
   else check(await sb().from('profiles').insert({ id: u.id, pseudo }))
@@ -113,7 +114,7 @@ export interface ListingInput { product_id: string; image_index: number; kind: '
 export async function publish(l: ListingInput): Promise<Listing> {
   const u = await ensureUser()
   if (!me?.pseudo) await loadMe()
-  if (!me?.pseudo) throw new Error("Choisissez d'abord un pseudo.")
+  if (!me?.pseudo) throw new Error(tg('err.pickPseudo'))
   const fields: Record<string, unknown> = { kind: l.kind, price: l.kind === 'sale' ? l.price : null, qty: l.qty, note: l.note || null }
   if (l.thumb) fields.thumb = l.thumb
   const ex = check(await sb().from('listings').select('id').eq('owner_id', u.id).eq('product_id', l.product_id).eq('image_index', l.image_index).maybeSingle())
@@ -128,7 +129,7 @@ export async function removeListing(id: string) { check(await sb().from('listing
 export async function setInterest(listingId: string, on: boolean) {
   const u = await ensureUser()
   if (!me?.pseudo) await loadMe()
-  if (!me?.pseudo) throw new Error("Choisissez d'abord un pseudo.")
+  if (!me?.pseudo) throw new Error(tg('err.pickPseudo'))
   if (on) check(await sb().from('interests').insert({ listing_id: listingId, user_id: u.id }))
   else check(await sb().from('interests').delete().eq('listing_id', listingId).eq('user_id', u.id))
 }
@@ -205,18 +206,18 @@ const REFRESH_RE = /^[A-Za-z0-9_-]{6,300}$/
 
 // Jetons frais (refreshSession) : le délai avant la prochaine rotation automatique est maximal
 export async function exportSession() {
-  if (!(await sessionUser())) throw new Error('Aucun profil à transférer sur cet appareil.')
+  if (!(await sessionUser())) throw new Error(tg('err.noProfile'))
   const { data, error } = await sb().auth.refreshSession()
   const s = data?.session
-  if (error || !s) throw new Error('Session expirée : impossible de transférer ce profil.')
+  if (error || !s) throw new Error(tg('err.sessionExpired'))
   return { access_token: s.access_token, refresh_token: s.refresh_token }
 }
 
 // Le jeton de rafraîchissement ne sert qu'une fois : l'ancien appareil perd sa session
 export async function importSession(t: { access_token?: string; refresh_token?: string }) {
-  if (!JWT_RE.test(t?.access_token ?? '') || !REFRESH_RE.test(t?.refresh_token ?? '')) throw new Error('Transfert invalide.')
+  if (!JWT_RE.test(t?.access_token ?? '') || !REFRESH_RE.test(t?.refresh_token ?? '')) throw new Error(tg('err.invalidTransfer'))
   const { error } = await sb().auth.setSession({ access_token: t.access_token!, refresh_token: t.refresh_token! })
-  if (error) throw new Error("Ce transfert n'est plus valable (profil déjà récupéré ou session révoquée).")
+  if (error) throw new Error(tg('err.transferGone'))
   return loadMe()
 }
 
@@ -227,7 +228,7 @@ export function openChannel(name: string, onMessage: (payload: { d?: unknown }) 
   const ready = new Promise<void>((resolve, reject) => {
     ch.subscribe((status, err) => {
       if (status === 'SUBSCRIBED') resolve()
-      else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') reject(new Error(err?.message || 'Service de mise en relation indisponible (Realtime désactivé ?).'))
+      else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') reject(new Error(err?.message || tg('err.realtime')))
     })
   })
   return {

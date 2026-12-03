@@ -12,6 +12,7 @@ import { fx } from '@/lib/fx'
 import { useStore } from '@/lib/store'
 import { useUi } from '@/lib/ui'
 import { Empty } from './CatalogView'
+import { t as tg, useT } from '@/i18n'
 
 type Kind = '' | 'exchange' | 'sale'
 
@@ -19,6 +20,7 @@ type Kind = '' | 'exchange' | 'sale'
 export function ExchangeView({ catalog, query, onZoom }: { catalog: Catalog; query: string; onZoom: (src: string, alt: string) => void }) {
   const scope = useUi((s) => s.exScope)
   const { setExScope: setScope } = useUi.getState()
+  const { t } = useT()
   const [kind, setKind] = useState<Kind>('')
   const [items, setItems] = useState<Exchange.Listing[]>([])
   const [page, setPage] = useState(0)
@@ -49,7 +51,7 @@ export function ExchangeView({ catalog, query, onZoom }: { catalog: Catalog; que
     } catch (e) {
       if (t !== token.current) return
       const m = (e as Error).message
-      setError(!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(m) ? 'Connexion indisponible : les échanges nécessitent internet.' : m)
+      setError(!navigator.onLine || /Failed to fetch|NetworkError|Load failed/i.test(m) ? tg('ex.offline') : m)
     }
     setLoading(false)
   }, [kind, scope]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -71,28 +73,27 @@ export function ExchangeView({ catalog, query, onZoom }: { catalog: Catalog; que
       if (on) { next.add(l.id); setContacts(new Map([...contacts, ...(await Exchange.contactsOf([l.owner_id]))])) } else next.delete(l.id)
       setInterests(next)
       if (!on && scope === 'interested') setItems((it) => it.filter((x) => x.id !== l.id))
-    } catch (e) { useUi.getState().notice('Action impossible', (e as Error).message) }
+    } catch (e) { useUi.getState().notice(tg('ex.actionFailed'), (e as Error).message) }
   }
   const remove = (l: Exchange.Listing) => setConfirm({
-    title: 'Retirer cette annonce ?', text: 'Elle ne sera plus visible des autres utilisateurs.', cta: 'Retirer',
+    title: t('ex.remove.title'), text: t('ex.remove.text'), cta: t('ex.remove.cta'),
     run: async () => {
       try { await Exchange.removeListing(l.id); setMyListing(null, `${l.product_id}:${l.image_index}`); setItems((it) => it.filter((x) => x.id !== l.id)) }
-      catch (e) { useUi.getState().notice('Action impossible', (e as Error).message) }
+      catch (e) { useUi.getState().notice(t('ex.actionFailed'), (e as Error).message) }
     },
   })
 
-  const hint = scope === 'mine' ? "Vous n'avez publié aucune annonce. Proposez une figurine depuis l'onglet Collection."
-    : scope === 'interested' ? "Vous n'avez marqué aucun intérêt." : 'Aucune annonce pour le moment.'
+  const hint = t(scope === 'mine' ? 'ex.hint.mine' : scope === 'interested' ? 'ex.hint.interested' : 'ex.hint.all')
 
   return (
-    <section aria-label="Échanges">
+    <section aria-label={t('nav.exchanges')}>
       <div className="grid gap-2 pt-3">
-        <Pills value={scope} options={[['all', 'Toutes'], ['mine', 'Mes annonces', BoxIcon], ['interested', 'Mes intérêts', BookmarkCheckIcon]]} onChange={setScope} />
-        <Pills value={kind} options={[['', 'Tous'], ['exchange', 'Échange'], ['sale', 'Vente']]} onChange={setKind} />
+        <Pills value={scope} options={[['all', t('ex.scope.all')], ['mine', t('ex.scope.mine'), BoxIcon], ['interested', t('ex.scope.interested'), BookmarkCheckIcon]]} onChange={setScope} />
+        <Pills value={kind} options={[['', t('ex.kind.all')], ['exchange', t('listing.exchange')], ['sale', t('listing.sale')]]} onChange={setKind} />
       </div>
-      <p className="m-0 pt-3 text-sm text-muted-foreground">{loading ? 'Chargement…' : `${found.length} annonce(s)`}</p>
-      {error ? <Empty title="Échanges indisponibles">{error}</Empty>
-        : !loading && found.length === 0 ? <Empty title="Aucune annonce">{hint}</Empty> : (
+      <p className="m-0 pt-3 text-sm text-muted-foreground">{loading ? t('ex.loading') : t('ex.count', { n: found.length })}</p>
+      {error ? <Empty title={t('exchange.unavailable.title')}>{error}</Empty>
+        : !loading && found.length === 0 ? <Empty title={t('ex.noListing')}>{hint}</Empty> : (
         <div ref={grid} className="grid grid-cols-2 gap-3.5 py-2.5 sm:grid-cols-[repeat(auto-fill,minmax(200px,1fr))]">
           {found.map(({ l, p }) => {
             const src = p!.images[l.image_index]
@@ -102,31 +103,31 @@ export function ExchangeView({ catalog, query, onZoom }: { catalog: Catalog; que
             const contact = on ? contacts.get(l.owner_id) : ''
             return (
               <article key={l.id} className={`relative flex flex-col overflow-hidden rounded-[18px] border-[1.5px] bg-card ${on ? 'border-primary' : ''}`}>
-                <button type="button" aria-label={`Agrandir ${p!.name}`} onClick={() => onZoom(src, p!.name)} className="block w-full bg-muted p-0">
+                <button type="button" aria-label={t('col.enlarge', { name: p!.name })} onClick={() => onZoom(src, p!.name)} className="block w-full bg-muted p-0">
                   <ProductImage src={src} alt={p!.name} />
                 </button>
                 {mine && (
-                  <button type="button" aria-label={`Retirer mon annonce ${p!.name}`} title="Retirer l'annonce" onClick={() => remove(l)}
+                  <button type="button" aria-label={t('ex.removeMine', { name: p!.name })} title={t('ex.removeListing')} onClick={() => remove(l)}
                     className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-black/55 text-white"><XIcon size={18} /></button>
                 )}
-                {on && <span className="absolute top-2 left-2 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">Intéressé</span>}
+                {on && <span className="absolute top-2 left-2 rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">{t('ex.interestedBadge')}</span>}
                 <div className="flex flex-1 flex-col gap-1.5 p-3">
                   <div className="line-clamp-2 text-[.9rem] leading-snug font-bold">{p!.name}</div>
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="rounded-full bg-secondary px-2.5 py-1 font-bold">{kindLabel(l)}</span>
                     <span className="font-bold">×{l.qty}</span>
                   </div>
-                  <div className="text-xs text-muted-foreground">par {l.owner?.pseudo ?? '?'}</div>
+                  <div className="text-xs text-muted-foreground">{t('ex.by', { pseudo: l.owner?.pseudo ?? '?' })}</div>
                   {l.note && <div className="text-xs">{l.note}</div>}
-                  {contact && <div className="text-xs font-medium">Contact : {contact}</div>}
+                  {contact && <div className="text-xs font-medium">{t('ex.contact', { contact })}</div>}
                   <div className="mt-auto grid gap-2 pt-1">
                     {mine ? (
                       <>
-                        <button type="button" disabled={!own} onClick={() => own && useUi.getState().show({ kind: 'listing', c: own, existing: l })} className="h-11 rounded-full border-[1.5px] bg-secondary text-sm font-medium disabled:opacity-45">Modifier</button>
+                        <button type="button" disabled={!own} onClick={() => own && useUi.getState().show({ kind: 'listing', c: own, existing: l })} className="h-11 rounded-full border-[1.5px] bg-secondary text-sm font-medium disabled:opacity-45">{t('col.edit')}</button>
                       </>
                     ) : (
                       <button type="button" aria-pressed={on} onClick={() => tag(l)} className={`h-11 rounded-full border-[1.5px] text-sm font-medium ${on ? 'border-primary bg-primary font-bold text-primary-foreground' : 'bg-secondary'}`}>
-                        {on ? '✓ Intéressé·e' : "Ça m'intéresse"}
+                        {on ? t('ex.interestedBtn') : t('ex.interestBtn')}
                       </button>
                     )}
                   </div>
@@ -136,7 +137,7 @@ export function ExchangeView({ catalog, query, onZoom }: { catalog: Catalog; que
           })}
         </div>
       )}
-      {more && !loading && <button type="button" onClick={() => load(false, page + 1)} className="mx-auto mb-8 flex h-11 items-center rounded-full bg-primary px-6 font-bold text-primary-foreground">Afficher plus</button>}
+      {more && !loading && <button type="button" onClick={() => load(false, page + 1)} className="mx-auto mb-8 flex h-11 items-center rounded-full bg-primary px-6 font-bold text-primary-foreground">{t('catalog.more')}</button>}
       <ConfirmDialog confirm={confirm} onClose={() => setConfirm(null)} />
     </section>
   )

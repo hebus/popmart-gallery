@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { fmtNumber, t } from '@/i18n'
 import type { Catalog } from './catalog'
 import * as Exchange from './exchange'
 import type { ColItem } from './store'
@@ -22,7 +23,7 @@ export const listingKey = (c: Pick<ColItem, 'src' | 'id' | 'custom'>) => {
 export const listingProduct = (c: Catalog, l: Pick<Exchange.Listing, 'product_id' | 'custom_name' | 'thumb'>) =>
   l.custom_name ? { name: l.custom_name, key: l.custom_name.toLowerCase(), images: [l.thumb ?? ''] } : c.byId.get(l.product_id)
 export const kindLabel = (l: Pick<Exchange.Listing, 'kind' | 'price'>) =>
-  l.kind === 'sale' ? (l.price != null ? `Vente · ${Number(l.price).toLocaleString('fr-FR')} €` : 'Vente') : 'Échange'
+  l.kind === 'sale' ? (l.price != null ? t('listing.salePrice', { price: `${fmtNumber(Number(l.price))} €` }) : t('listing.sale')) : t('listing.exchange')
 
 export async function refreshBadge() {
   if (!Exchange.configured) return
@@ -90,7 +91,7 @@ export async function requireProfile(): Promise<boolean> {
     if (me?.pseudo) { useEx.setState({ me }); return true }
   } catch (e) {
     const { useUi } = await import('./ui')
-    useUi.getState().notice('Échanges indisponibles', (e as Error).message)
+    useUi.getState().notice(t('err.exchangeUnavailable'), (e as Error).message)
     return false
   }
   const { useUi } = await import('./ui')

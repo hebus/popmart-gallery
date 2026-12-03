@@ -1,3 +1,4 @@
+import { t as tg } from '@/i18n'
 import { norm, type Catalog } from './catalog'
 import { MAX_FOLDER_NAME, MAX_FOLDERS } from './folders'
 import { fileToDataUrl, newId, photoStore, processPhoto } from './photos'
@@ -60,9 +61,9 @@ export async function buildTiered(cat: Catalog, { withWishlist = false, skipCust
   let built: Awaited<ReturnType<typeof buildBackup>>, packed: Uint8Array
   for (;;) {
     built = await buildBackup(cat, { shrink: true, raw: true, photo: SHARE_TIERS[tier], withWishlist, skipCustom, onProgress: (i, n) => {
-      alive?.(); onStatus?.(`Compression des photos${tier ? ` (niveau ${tier + 1}/${SHARE_TIERS.length})` : ''} : ${i}/${n}`)
+      alive?.(); onStatus?.(tg('err.compress', { tier: tier ? tg('err.compressTier', { tier: tier + 1, max: SHARE_TIERS.length }) : '', i, n }))
     } })
-    alive?.(); onStatus?.('Assemblage…')
+    alive?.(); onStatus?.(tg('err.assembling'))
     packed = await packShare(built.backup)
     alive?.()
     if (packed.length <= max || tier === SHARE_TIERS.length - 1) break
@@ -88,7 +89,7 @@ export async function exportBackup(cat: Catalog) {
 }
 
 export async function readBackup(cat: Catalog, file: File) {
-  if (file.size > 100 * 1024 * 1024) throw new Error('Fichier trop volumineux (100 Mo maximum).')
+  if (file.size > 100 * 1024 * 1024) throw new Error(tg('err.fileTooBig'))
   return parseBackupText(cat, await file.text())
 }
 
@@ -105,9 +106,9 @@ type Raw = Record<string, unknown>
 // Le contenu est une donnée non fiable (fichier ou partage) : tout est validé, les photos sont ré-encodées à l'import
 export function parseBackupText(cat: Catalog, text: string): ParsedBackup {
   let data: Raw
-  try { data = JSON.parse(text) } catch { throw new Error("Ce fichier n'est pas une sauvegarde valide.") }
-  if (!Array.isArray(data?.items) || (data.app === BACKUP_APP && data.version !== 1) || (data.app !== BACKUP_APP && data.app !== undefined)) throw new Error("Ce fichier n'est pas une sauvegarde Pop Mart reconnue.")
-  if (data.items.length > 2500) throw new Error('Sauvegarde trop volumineuse.')
+  try { data = JSON.parse(text) } catch { throw new Error(tg('err.notBackup')) }
+  if (!Array.isArray(data?.items) || (data.app === BACKUP_APP && data.version !== 1) || (data.app !== BACKUP_APP && data.app !== undefined)) throw new Error(tg('err.notPopmartBackup'))
+  if (data.items.length > 2500) throw new Error(tg('err.backupTooBig'))
   const catalog: ColItem[] = [], custom: ParsedBackup['custom'] = [], seen = new Set<string>()
   let ignored = 0
   const fids = new Set<string>(), bFolders: Folder[] = []
@@ -175,7 +176,7 @@ export async function applyBackup(b: ParsedBackup, mode: 'merge' | 'replace', on
   failed += Math.max(0, todo.length - room)
   const ready: { c: ParsedBackup['custom'][number]; blob: Blob }[] = []
   for (const [i, c] of todo.slice(0, room).entries()) {
-    onProgress?.(`Photos : ${i + 1}/${Math.min(todo.length, room)}`)
+    onProgress?.(tg('err.photosProgress', { i: i + 1, n: Math.min(todo.length, room) }))
     try { ready.push({ c, blob: await processPhoto(await (await fetch(c.photo)).blob()) }) } catch { failed++ }
   }
   const custom: ColItem[] = []

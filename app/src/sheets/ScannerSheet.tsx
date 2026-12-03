@@ -3,8 +3,7 @@ import { Btn, Btns, BottomSheet, P } from '@/components/BottomSheet'
 import type { Catalog } from '@/lib/catalog'
 import { BARCODE_RE, findByBarcode, importFromText } from '@/lib/importer'
 import { useUi } from '@/lib/ui'
-
-const HELP = "Visez le code-barres d'un produit (pour le retrouver dans le catalogue) ou le QR code d'une collection. Si la lecture échoue : rapprochez-vous, ou saisissez le code / collez le lien ci-dessous."
+import { t as tg, useT } from '@/i18n'
 
 type BD = { detect: (v: HTMLVideoElement) => Promise<{ rawValue: string }[]> }
 declare const BarcodeDetector: { new (o: { formats: string[] }): BD; getSupportedFormats: () => Promise<string[]> }
@@ -12,8 +11,9 @@ declare const BarcodeDetector: { new (o: { formats: string[] }): BD; getSupporte
 // Scanner intégré : caméra arrière (HTTPS requis). BarcodeDetector natif s'il sait lire les formats (Chrome Android),
 // sinon jsQR (QR) et ZXing (codes-barres), chargés à la demande. Le flux caméra est toujours arrêté à la fermeture.
 export function ScannerSheet({ cat }: { cat: Catalog }) {
+  const { t } = useT()
   const video = useRef<HTMLVideoElement>(null)
-  const [msg, setMsg] = useState(HELP)
+  const [msg, setMsg] = useState(() => tg('scan.help'))
   const [text, setText] = useState('')
   const close = () => useUi.getState().show(null)
   const go = (v: string) => { v = v.trim(); if (!v) return; if (BARCODE_RE.test(v)) findByBarcode(cat, v); else importFromText(cat, v) }
@@ -26,7 +26,7 @@ export function ScannerSheet({ cat }: { cat: Catalog }) {
       try {
         stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false })
       } catch {
-        return setMsg("Caméra indisponible ou refusée. Collez le lien de partage ci-dessous, ou scannez le QR avec l'appareil photo du téléphone.")
+        return setMsg(tg('scan.cameraDenied'))
       }
       if (dead) { stream.getTracks().forEach((t) => t.stop()); return }
       // la feuille est montée dans un portail : on attend que la vidéo existe
@@ -46,7 +46,7 @@ export function ScannerSheet({ cat }: { cat: Catalog }) {
       let zxing: ((c: HTMLCanvasElement) => string | undefined) | null = null
       if (!nativeQr) { try { jsQR = (await import('jsqr')).default } catch { /* hors ligne */ } }
       if (!nativeCodes) {
-        setMsg('Chargement du lecteur de codes-barres…')
+        setMsg(tg('scan.loadingReader'))
         try {
           const Z = await import('@zxing/library')
           const hints = new Map()
@@ -58,8 +58,8 @@ export function ScannerSheet({ cat }: { cat: Catalog }) {
         } catch { /* hors ligne */ }
       }
       if (dead) return
-      if (!det && !jsQR && !zxing) return setMsg('Décodeur indisponible (hors ligne ?). Saisissez le code-barres ou collez le lien de partage ci-dessous.')
-      setMsg(zxing || nativeCodes ? HELP : 'Lecteur de codes-barres indisponible (hors ligne ?) : saisissez le code ci-dessous (ou tapez-le dans la recherche). Les QR codes restent lisibles.')
+      if (!det && !jsQR && !zxing) return setMsg(tg('scan.noDecoder'))
+      setMsg(zxing || nativeCodes ? tg('scan.help') : tg('scan.noBarcodeReader'))
 
       const el = v
       const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true })!
@@ -84,7 +84,7 @@ export function ScannerSheet({ cat }: { cat: Catalog }) {
           if (dead) return
           if (t && BARCODE_RE.test(t)) { stop(); findByBarcode(cat, t); return }
           if (t && /#[cswpt]=/.test(t)) { stop(); importFromText(cat, t); return }
-          if (t) setMsg("Ce code n'est ni un code-barres produit ni une collection, wishlist ou transfert Pop Mart.")
+          if (t) setMsg(tg('scan.unknownCode'))
         }
         requestAnimationFrame(tick)
       }
@@ -94,15 +94,15 @@ export function ScannerSheet({ cat }: { cat: Catalog }) {
   }, [cat])
 
   return (
-    <BottomSheet open onClose={close} title="Scanner">
+    <BottomSheet open onClose={close} title={t('scan.title')}>
       <video ref={video} playsInline muted className="aspect-square w-full rounded-[14px] bg-black object-cover" />
       <P>{msg}</P>
-      <label className="grid gap-1 text-sm font-medium">Ou saisissez un code-barres, ou collez le lien de partage
+      <label className="grid gap-1 text-sm font-medium">{t('scan.manual')}
         <input value={text} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') go(text) }}
           autoComplete="off" placeholder="https://…/#…  ou  6923886168562"
           className="h-12 w-full rounded-[14px] border-[1.5px] bg-card px-4 text-base outline-none focus:ring-2 focus:ring-ring" />
       </label>
-      <Btns><Btn primary onClick={() => go(text)}>Importer le lien</Btn><Btn onClick={close}>Fermer</Btn></Btns>
+      <Btns><Btn primary onClick={() => go(text)}>{t('scan.importLink')}</Btn><Btn onClick={close}>{t('common.close')}</Btn></Btns>
     </BottomSheet>
   )
 }

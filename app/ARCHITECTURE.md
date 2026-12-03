@@ -85,6 +85,16 @@ Parcours inchangés (catalogue, détail, collection avec quantités, dossiers à
 
 Tout passe par `fx` (`src/lib/fx.ts`) : cascade des cartes, glissement du détail (aller/retour), rebond et onde du bouton + / ✓, envol vers l'onglet Collection, suppression d'une carte avec réorganisation de la grille (Flip). Avec `prefers-reduced-motion`, `fx` ne fait rien et tous les parcours restent identiques.
 
+## Langues (i18n)
+
+Français (source) et anglais, sans bibliothèque : `src/i18n/`.
+- `fr.ts` : dictionnaire plat, clés `zone.nom` (`nav.catalog`, `col.clear.title`…). `en.ts` est typé `Dict = Record<keyof typeof fr, string>` : ajouter une clé en français sans la traduire **fait échouer `tsc`**.
+- `index.ts` : store Zustand `useLang` (persisté dans `popmart-lang`, défaut = langue du navigateur sinon `fr`), `useT()` pour les composants (rerendu au changement de langue), `t()` pour le code hors composant (libs, notices, callbacks asynchrones), `fmtDate` / `fmtNumber` (Intl selon la langue), `useHtmlLang()` (`<html lang>`).
+- Variables : `t('clé', { name })` remplace `{name}`. Pluriels : définir `clé_one` et `clé_other`, appeler `t('clé', { n })` (règle `Intl.PluralRules` de la langue).
+- Règles : jamais de texte en dur dans un composant ni de test sur un libellé traduit (utiliser des champs de données) ; un `Error` levé dans `lib/` porte déjà un message traduit (`t()` au moment du `throw`).
+- Ajouter une langue : un fichier `xx.ts` typé `Dict`, une entrée dans `LANGS` et `DICTS` (`index.ts`).
+- Hors périmètre : noms de produits du catalogue, pseudos, messages et noms de figurines des utilisateurs, `index.html` et `manifest.webmanifest` (titre, description).
+
 ## Build, développement, déploiement
 
 ```
@@ -153,3 +163,9 @@ Vérifié : typecheck, build, lint, rendu à 390 px (catalogue, collection, barr
 
 **Catalogue automatique**
 - [ ] Lancer « Mise à jour du catalogue » à la main : commit `chore(catalogue)` seulement si changement, puis « Build et publication de l'appli » est relancée et le pied de page affiche la nouvelle date ; un produit retiré du site reste dans la collection, absent du catalogue.
+
+**Langues**
+- [ ] En-tête : le menu de langue (à gauche du profil, visible même sans Supabase) bascule fr ↔ en immédiatement (navigation, fenêtres ouvertes comprises à la réouverture, dates, prix), le choix survit au rechargement, `<html lang>` change.
+- [ ] Première visite avec un navigateur en anglais : interface en anglais ; avec une langue non gérée : français.
+- [ ] Pluriels : « 1 produit / 2 produits », « 1 product / 2 products » dans le catalogue, la collection, la wishlist et les échanges.
+- [ ] Erreurs venant de `lib/` (fichier invalide, pseudo pris, transfert direct) affichées dans la langue choisie.
