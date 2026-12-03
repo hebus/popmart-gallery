@@ -97,8 +97,8 @@ export default function App() {
           <div className="flex items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger aria-label={t('lang.label')} title={t('lang.label')}
-                className="flex h-12 items-center justify-center gap-2 rounded-full border-[1.5px] bg-card px-4 text-base font-bold uppercase">
-                <Languages size={22} />{lang}
+                className="flex h-11 items-center justify-center gap-1.5 rounded-full border-[1.5px] bg-card px-3 text-sm font-bold uppercase">
+                <Languages size={20} />{lang}
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" sideOffset={8} className="w-auto min-w-52 p-1.5">
                 <DropdownMenuRadioGroup value={lang} onValueChange={(v) => useLang.getState().setLang(v as Lang)}>
@@ -108,10 +108,10 @@ export default function App() {
             </DropdownMenu>
             {Exchange.configured && <>
               <button id="profileBtn" type="button" aria-label={t('app.profile')} title={t('app.profile')} onClick={() => useUi.getState().show({ kind: 'profile' })}
-                className="flex size-12 items-center justify-center rounded-full border-[1.5px] bg-card"><UserIcon size={22} /></button>
+                className="flex size-11 items-center justify-center rounded-full border-[1.5px] bg-card"><UserIcon size={20} /></button>
               <button id="bell" type="button" aria-label={unread ? t('app.notificationsUnread', { n: unread }) : t('app.notifications')} title={t('app.notifications')} onClick={() => useUi.getState().show({ kind: 'notifications' })}
-                className="relative flex size-12 items-center justify-center rounded-full border-[1.5px] bg-card">
-                <BellIcon ref={bell} size={22} />
+                className="relative flex size-11 items-center justify-center rounded-full border-[1.5px] bg-card">
+                <BellIcon ref={bell} size={20} />
                 {unread > 0 && <span id="bellBadge" className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[.7rem] font-bold text-white">{unread > 99 ? '99+' : unread}</span>}
               </button>
             </>}
