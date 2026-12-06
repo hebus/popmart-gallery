@@ -1,5 +1,361 @@
 [
   {
+    "id": "4c3da6d8-bf96-41f5-a34f-8872a8ab8666",
+    "name": "SKULLPANDA × Casa Batlló Figure",
+    "url": "https://www.popmart.com/fr/products/4c3da6d8-bf96-41f5-a34f-8872a8ab8666/skullpanda-casa-batllo-figure",
+    "price": 36,
+    "currency": "EUR",
+    "tags": [
+      "COMING_SOON"
+    ],
+    "stock": 2,
+    "businessType": "shop",
+    "saleStartAt": "2026-12-10T16:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/BVpibjM982GYSP6wpdwjh4gLtGFs66Vy/cSbCLH3WHh-1I8Yp-1796393934-939931829_17969261733219606_4188502825915288082_n.jpg",
+      "https://prod-server-r2.popmart.com/uploads/BVpibjM982GYSP6wpdwjh4gLtGFs66Vy/mr4-UDuYa-UC0sSU-1796386455-SKULLPANDA_Casa_Batll_Figure.png",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/LXALv9rK5GbEC7Zu-1796395834-Untitled_Design_95.png"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "EURP04800410454001",
+        "barCode": "6923886167947"
+      }
+    ]
+  },
+  {
+    "id": "44da025e-0de0-4d43-a2d2-34dce9cc6a40",
+    "name": "Hirono × Casa Batlló Collaboration Figurine",
+    "url": "https://www.popmart.com/fr/products/44da025e-0de0-4d43-a2d2-34dce9cc6a40/hirono-casa-batllo-collaboration-figurine",
+    "price": 120,
+    "currency": "EUR",
+    "tags": [
+      "COMING_SOON"
+    ],
+    "stock": 1,
+    "businessType": "shop",
+    "saleStartAt": "2026-12-10T16:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/rhmLfekCiy1Yla9--1796390117-Untitled_Design_94_1.png",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/z9RinxLYs_ImK7Lo-1796389631-Hirono_white_background.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/NCVXv1KMrAnJDBdP-1796389654-Hirono_scenery1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/842SBedLVWeMwn2a-1796389654-Hirono_scenery2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/eLGe8RvTkVdjS6s6-1796389654-Hirono_scenery3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/AkDs1dDOJ95sI_k7-1796389654-Hirono_scenery4.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "CNP18600310661001",
+        "barCode": "6923886107905"
+      }
+    ]
+  },
+  {
+    "id": "a14e4097-e2bf-4257-992c-43de3244779a",
+    "name": "Hirono Between Places Series Plush Doll Pendant Blind Box",
+    "url": "https://www.popmart.com/fr/products/a14e4097-e2bf-4257-992c-43de3244779a/hirono-between-places-series-plush-doll-pendant-blind-box",
+    "price": 20,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "draw",
+    "saleStartAt": "2026-12-03T16:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/NtB0kbFfN-Lnq0gY-1796122588-抽盒机商品_21.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/1EBYRXYAwgYkynfX-1796122614-list_pic.png"
+    ],
+    "skus": [
+      {
+        "name": "Black Tent",
+        "skuCode": "P132607013002",
+        "barCode": "6923886105345"
+      },
+      {
+        "name": "Windborne",
+        "skuCode": "P132607013005",
+        "barCode": "6923886185750"
+      },
+      {
+        "name": "The Still",
+        "skuCode": "P132607013007",
+        "barCode": "6923886155548"
+      },
+      {
+        "name": "Auspice",
+        "skuCode": "P132607013006",
+        "barCode": "6923886145464"
+      },
+      {
+        "name": "Pearl",
+        "skuCode": "P132607013001",
+        "barCode": "6923886125237"
+      },
+      {
+        "name": "Verge",
+        "skuCode": "P132607013004",
+        "barCode": "6923886115092"
+      },
+      {
+        "name": "Deep Winter",
+        "skuCode": "P132607013003",
+        "barCode": "6923886195131"
+      }
+    ]
+  },
+  {
+    "id": "e46d205c-d764-4643-9b4a-c87999d23be8",
+    "name": "VALORANT Classic Agents Series Figures Blind Box",
+    "url": "https://www.popmart.com/fr/products/e46d205c-d764-4643-9b4a-c87999d23be8/valorant-classic-agents-series-figures-blind-box",
+    "price": 15,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-12-03T16:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/wrVXce2JfFO_eXtD-1796050313-商城商品_71.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/AhbRo4RXD6TEyElM-1796050371-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/P3o8AM-XNATrHM7F-1796050371-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/UNLFibQnuS5OkIBK-1796050371-14.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/mbuSzZM8DCKpvHzm-1796050371-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/mGQ--10jxUGHZtMQ-1796050371-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/xe4uBn-jrlcGZiz4-1796050371-5.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/HWEjT4g3wzJJqzOh-1796050371-6.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/M3yG1qaJwz8fR-uR-1796050371-7.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/lglaKl6BCLOZ10q3-1796050371-8.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/K4ZmFTg73tmR-ncp-1796050371-9.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/2XFQl7t1OjuqbYBG-1796050371-10.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/65jmTx-A5xQbleUk-1796050371-11.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/-mwiGsRXtDVLFjLt-1796050371-12.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/BlBJWuz6ax074c9i-1796050371-13.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ehD2eGbBOsbBgpEh-1796050371-15.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/v3V1t8V1QmhQE1l4-1796050371-16.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/m6Dkj86C0TKnFFCi-1796050371-17.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "INP52700110001014",
+        "barCode": "6939579885401"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "INP52700110001014*12",
+        "barCode": "6939579885401"
+      }
+    ]
+  },
+  {
+    "id": "68db56b9-1709-4e47-a865-c08783c137ea",
+    "name": "Hirono Between Places Series Plush Doll Pendant Blind Box",
+    "url": "https://www.popmart.com/fr/products/68db56b9-1709-4e47-a865-c08783c137ea/hirono-between-places-series-plush-doll-pendant-blind-box",
+    "price": 20,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-12-03T16:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/YrQ7JjfAXt-JTMwU-1796049066-商城商品_70.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/o5nrjiDoIFz2Pu-m-1796049114-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/gaCUOatULK_f4oSK-1796049114-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/cD1yzQm66te4GxUv-1796049114-8.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/kFnyDmtq2OQ2kv0w-1796049114-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/Ih_Q4Bgc8wgcAYRD-1796049114-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/EOoISPVVxY5kD8DF-1796049114-5.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/AreJMQzRV5UQtDn6-1796049114-6.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/UxHzY30HTToUyDYG-1796049114-7.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/zZEEJjI1dcd2giTe-1796049114-9.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/PnDD6w9WcT1uTg3E-1796049114-10.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/aGUcPE5OtGDcHfux-1796049114-11.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "P132607013M01",
+        "barCode": "6923886175447"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "P132607013M01*6",
+        "barCode": "6923886175447"
+      }
+    ]
+  },
+  {
+    "id": "b322d8b5-ab9c-4827-b042-48ab413a4035",
+    "name": "Hirono Between Places Series - Scented Sachet Blind Box",
+    "url": "https://www.popmart.com/fr/products/b322d8b5-ab9c-4827-b042-48ab413a4035/hirono-between-places-series-scented-sachet-blind-box",
+    "price": 15,
+    "currency": "EUR",
+    "tags": [
+      "NEW"
+    ],
+    "stock": 2,
+    "businessType": "shop",
+    "saleStartAt": "2026-12-03T16:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/s1YWO1p_I1GpymrD-1796048564-Untitled_Design_86_1.png",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/zbPe3vKhWdHwR4G--1796048459-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/9CmQHeXQxNYXGcaf-1796048459-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/1F3t7TyGRzcm2N7K-1796048459-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/5MaaRFydd4u-Q-V4-1796048459-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/v0lb1arVc-kZVEL0-1796048459-5.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/9288C-QWdRwVzYbi-1796048459-6.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/VsIbjzNaxmZkm55O-1796048459-7.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/w6zFLELgcrmljLDP-1796048459-8.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/Ofu_K08TrUwLMad_-1796048459-9.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "P132607015M01",
+        "barCode": "6923886105338"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "P132607015M01*6",
+        "barCode": "6923886105338"
+      }
+    ]
+  },
+  {
+    "id": "8922829a-ffee-4d06-85b6-51277e141dee",
+    "name": "Hirono Between Places Series - Mini Bag Blind Box",
+    "url": "https://www.popmart.com/fr/products/8922829a-ffee-4d06-85b6-51277e141dee/hirono-between-places-series-mini-bag-blind-box",
+    "price": 20,
+    "currency": "EUR",
+    "tags": [
+      "NEW"
+    ],
+    "stock": 2,
+    "businessType": "shop",
+    "saleStartAt": "2026-12-03T16:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/qQRMZudTYTnLyDnA-1796048025-Untitled_Design_85.png",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/6ndhpQXBrBqUBuoZ-1796047924-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/vkth-uERpnuoftqt-1796047924-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/_T_uYQqAMjEz9V9q-1796047924-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/XYUwljW0x1FHZ2mN-1796047924-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/6gOpVFcvGGoMRodw-1796047924-5.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "P132607014M01",
+        "barCode": "6923886165189"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "P132607014M01*6",
+        "barCode": "6923886165189"
+      }
+    ]
+  },
+  {
+    "id": "16ff837b-79d7-415b-bed6-f2bb6d686032",
+    "name": "Hirono x Kodak Click Figure",
+    "url": "https://www.popmart.com/fr/products/16ff837b-79d7-415b-bed6-f2bb6d686032/hirono-x-kodak-click-figure",
+    "price": 36,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-12-03T16:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/Ni-utmPy3hv_u39m-1796046711-商城商品_67.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ekyir28B2l9O3Bux-1796046747-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/KbZ9FSvfyqcfT3Sh-1796046747-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/m0aFBIYiOPB89yb5-1796046747-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/-wcgxA-8x8kkNPEE-1796046747-4.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "CNP18600410681001",
+        "barCode": "6923886148113"
+      }
+    ]
+  },
+  {
+    "id": "eb0183b7-210b-495b-ad9e-47d51c0722f4",
+    "name": "DIMOO's Flying Fantasia Series - Pendant Blind Box",
+    "url": "https://www.popmart.com/fr/products/eb0183b7-210b-495b-ad9e-47d51c0722f4/dimoos-flying-fantasia-series-pendant-blind-box",
+    "price": 15,
+    "currency": "EUR",
+    "tags": [
+      "NEW"
+    ],
+    "stock": 2,
+    "businessType": "shop",
+    "saleStartAt": "2026-12-03T16:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/B4IvfqLPxfenZZUu-1796046050-商城商品_66.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/W99CSNFQ_4xsYSBb-1796046141-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ZmGnTMMpNifqmN6V-1796046141-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/CNuAJxSlI3ivP2QM-1796046141-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/o8ufl7-LrolezL1W-1796046141-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/kJJSb16CZLA7Y7Tg-1796046141-5.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/3-9cdpDjJmG8Krlp-1796046141-6.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/FQruIl00N0TtIx0j-1796046141-7.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "P01302810771M01",
+        "barCode": "6923886173733"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "P01302810771M01*6",
+        "barCode": "6923886173733"
+      }
+    ]
+  },
+  {
+    "id": "bd3ee087-2d08-4a69-ba31-7b3feba53ac7",
+    "name": "MEGA JUST DIMOO 400% Childhood Playmate",
+    "url": "https://www.popmart.com/fr/products/bd3ee087-2d08-4a69-ba31-7b3feba53ac7/mega-just-dimoo-400-childhood-playmate",
+    "price": 210,
+    "currency": "EUR",
+    "tags": [
+      "OUT_OF_STOCK",
+      "NEW"
+    ],
+    "stock": 0,
+    "businessType": "shop",
+    "saleStartAt": "2026-12-03T16:00:00.000Z",
+    "images": [
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/fta-kNk1YpAmIS82-1796042042-商城商品_65.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/pvi_QbXbHLboNRWP-1796042141-1.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/4nHC1DqobDv29adH-1796042141-2.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/sZGojEl8eYjB-nGl-1796042141-3.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ECaVhfSolmLbRzIB-1796042141-4.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/XbLPHraJaZysDKG--1796042141-5.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "1250704033",
+        "barCode": "6941313047860"
+      }
+    ]
+  },
+  {
     "id": "ca01eb1b-333d-4955-a432-0832bd6b834e",
     "name": "Nyota × Chibi Maruko Chan Series Figures",
     "url": "https://www.popmart.com/fr/products/ca01eb1b-333d-4955-a432-0832bd6b834e/nyota-chibi-maruko-chan-series-figures",
@@ -201,9 +557,10 @@
     "price": 23,
     "currency": "EUR",
     "tags": [
+      "OUT_OF_STOCK",
       "NEW"
     ],
-    "stock": 2,
+    "stock": 0,
     "businessType": "draw",
     "saleStartAt": "2026-11-27T11:00:00.000Z",
     "images": [
@@ -307,9 +664,10 @@
     "price": 15,
     "currency": "EUR",
     "tags": [
+      "OUT_OF_STOCK",
       "NEW"
     ],
-    "stock": 2,
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-11-27T11:00:00.000Z",
     "images": [
@@ -860,9 +1218,10 @@
     "price": 23,
     "currency": "EUR",
     "tags": [
+      "OUT_OF_STOCK",
       "NEW"
     ],
-    "stock": 2,
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-11-13T11:00:00.000Z",
     "images": [
@@ -1099,9 +1458,10 @@
     "price": 460,
     "currency": "EUR",
     "tags": [
+      "OUT_OF_STOCK",
       "LIMITED_VOLUME"
     ],
-    "stock": 1,
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-11-13T11:00:00.000Z",
     "images": [
@@ -1238,7 +1598,7 @@
     "tags": [
       "NEW"
     ],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-11-06T11:00:00.000Z",
     "images": [
@@ -1813,8 +2173,7 @@
     "price": 30,
     "currency": "EUR",
     "tags": [
-      "OUT_OF_STOCK",
-      "NEW"
+      "OUT_OF_STOCK"
     ],
     "stock": 0,
     "businessType": "shop",
@@ -1840,8 +2199,7 @@
     "price": 24,
     "currency": "EUR",
     "tags": [
-      "OUT_OF_STOCK",
-      "NEW"
+      "OUT_OF_STOCK"
     ],
     "stock": 0,
     "businessType": "shop",
@@ -1867,8 +2225,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [
-      "OUT_OF_STOCK",
-      "NEW"
+      "OUT_OF_STOCK"
     ],
     "stock": 0,
     "businessType": "shop",
@@ -1907,8 +2264,7 @@
     "price": 18,
     "currency": "EUR",
     "tags": [
-      "OUT_OF_STOCK",
-      "NEW"
+      "OUT_OF_STOCK"
     ],
     "stock": 0,
     "businessType": "shop",
@@ -1955,9 +2311,7 @@
     "url": "https://www.popmart.com/fr/products/c728221d-7f89-47be-a62f-8c42161c0435/peach-riot-kpop-demon-hunters-series-plush-doll-pendant",
     "price": 23,
     "currency": "EUR",
-    "tags": [
-      "NEW"
-    ],
+    "tags": [],
     "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-10-30T11:00:00.000Z",
@@ -2521,9 +2875,7 @@
     "url": "https://www.popmart.com/fr/products/1dfa0679-739d-4b10-a8cc-e29b5117218a/the-monsters-dance-with-wind-action-vinyl-doll",
     "price": 90,
     "currency": "EUR",
-    "tags": [
-      "NEW"
-    ],
+    "tags": [],
     "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-10-31T11:00:00.000Z",
@@ -3680,7 +4032,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-04-03T10:00:00.000Z",
     "images": [
@@ -4126,7 +4478,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-05-15T10:00:00.000Z",
     "images": [
@@ -4161,7 +4513,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2025-04-11T02:00:00.000Z",
     "images": [
@@ -4225,10 +4577,8 @@
     "url": "https://www.popmart.com/fr/products/92c70ed6-32ba-46e2-97f4-00e7704f895a/dimoo-moments-in-bloom-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-03-20T10:00:00.000Z",
     "images": [
@@ -4298,10 +4648,8 @@
     "url": "https://www.popmart.com/fr/products/f7a33f8b-992f-4b42-8813-45da3b6d0adb/nyota-where-moments-meet-series-plush-doll-pendant-blind-box",
     "price": 22,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-05-01T10:00:00.000Z",
     "images": [
@@ -4370,8 +4718,10 @@
     "url": "https://www.popmart.com/fr/products/9e60afcc-7b43-4a19-a7b7-f1f0f87c584e/hirono-the-other-one-series",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2023-11-09T16:00:00.000Z",
     "images": [
@@ -4523,7 +4873,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2024-07-19T02:00:00.000Z",
     "images": [
@@ -4714,7 +5064,7 @@
     "price": 36,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-12-26T10:00:00.000Z",
     "images": [
@@ -4842,8 +5192,10 @@
     "url": "https://www.popmart.com/fr/products/bc1d5dd9-dd23-4e17-98c7-08ecf9912714/skullpanda-kuromi-plush",
     "price": 36,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-12-26T10:00:00.000Z",
     "images": [
@@ -5087,7 +5439,7 @@
     "price": 23,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-04-03T10:00:00.000Z",
     "images": [
@@ -5120,10 +5472,8 @@
     "url": "https://www.popmart.com/fr/products/b0090aaf-f4ab-43ca-be1b-0f8e5d57e50b/peach-riot-fruit-punch-series-plush-doll-pendant-",
     "price": 30,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-06-05T10:00:00.000Z",
     "images": [
@@ -5195,7 +5545,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2025-12-12T10:00:00.000Z",
     "images": [
@@ -5546,8 +5896,10 @@
     "url": "https://www.popmart.com/fr/products/48a529bc-df94-4528-be1c-ee386b573508/hirono-mist-walker-series-felt-ornament",
     "price": 18,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-06-12T10:00:00.000Z",
     "images": [
@@ -5896,7 +6248,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-05-15T10:00:00.000Z",
     "images": [
@@ -5989,10 +6341,8 @@
     "url": "https://www.popmart.com/fr/products/8616a78a-9ae9-43bb-81f0-0549f3825f03/chaka-luminous-reverie-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2025-12-19T10:00:00.000Z",
     "images": [
@@ -6132,8 +6482,10 @@
     "url": "https://www.popmart.com/fr/products/5d7fbc11-6a62-414a-be9b-6c92994695cd/skullpanda-petals-in-four-acts-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-04-24T10:00:00.000Z",
     "images": [
@@ -6337,7 +6689,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-10-17T10:00:00.000Z",
     "images": [
@@ -6677,8 +7029,10 @@
     "url": "https://www.popmart.com/fr/products/f92666f0-9665-4613-be9b-4092916c6528/digimon-adventure-fridge-magnet-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-04-25T02:00:00.000Z",
     "images": [
@@ -6809,8 +7163,10 @@
     "url": "https://www.popmart.com/fr/products/d3c496dd-420f-4510-87f4-e9ecfb27251e/zsiga-under-the-sun-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-02-13T10:00:00.000Z",
     "images": [
@@ -6938,10 +7294,8 @@
     "url": "https://www.popmart.com/fr/products/3cc2ff09-5f35-4fa8-8d6b-e05acf94c4a5/hirono-living-wild-fight-for-joy-plush-doll",
     "price": 32,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2025-06-27T02:00:00.000Z",
     "images": [
@@ -7080,10 +7434,8 @@
     "url": "https://www.popmart.com/fr/products/fed51f19-c109-47f2-a5c0-6ccbedc6e42a/nyota-i-am-the-seasons-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2025-07-25T02:00:00.000Z",
     "images": [
@@ -7537,7 +7889,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-04-17T10:00:00.000Z",
     "images": [
@@ -7605,7 +7957,7 @@
     "price": 16,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-10-03T10:00:00.000Z",
     "images": [
@@ -8373,10 +8725,8 @@
     "url": "https://www.popmart.com/fr/products/e07a6b2d-53a3-4b41-9c53-a00ec50e9324/mega-just-dimoo-400-thorns",
     "price": 240,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-12-12T10:00:00.000Z",
     "images": [
@@ -8463,10 +8813,8 @@
     "url": "https://www.popmart.com/fr/products/66a16f51-a0f1-4436-b852-731d9c673285/crybaby-cry-me-an-ocean-series-multi-functional-storage-bag-2-styles",
     "price": 24,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-05-15T10:00:00.000Z",
     "images": [
@@ -8496,8 +8844,10 @@
     "url": "https://www.popmart.com/fr/products/8a834a1b-ebc4-4223-82d2-f3f1627aa75a/dimoo-by-your-side-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2024-06-14T02:00:00.000Z",
     "images": [
@@ -8531,10 +8881,8 @@
     "url": "https://www.popmart.com/fr/products/ec231eaf-89fe-400f-832e-3b722ab7f7cf/crybaby-cry-me-an-ocean-series-2-in-1-neck-pillow-2-styles",
     "price": 54,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-05-15T10:00:00.000Z",
     "images": [
@@ -9061,10 +9409,8 @@
     "url": "https://www.popmart.com/fr/products/7b314184-0348-4875-bbef-dc17759ce4ba/hirono-search-for-aliens-figurine",
     "price": 120,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2025-08-29T10:00:00.000Z",
     "images": [
@@ -9390,8 +9736,10 @@
     "url": "https://www.popmart.com/fr/products/e793201d-ca1c-4c4f-b327-b163a9582d0a/the-golden-gallop-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-01-09T10:00:00.000Z",
     "images": [
@@ -9588,8 +9936,10 @@
     "url": "https://www.popmart.com/fr/products/e1a34826-8fd2-42fc-9e4d-ad34cbed1c73/skullpanda-celestial-horse-figure",
     "price": 36,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-01-16T10:00:00.000Z",
     "images": [
@@ -9793,8 +10143,10 @@
     "url": "https://www.popmart.com/fr/products/cf695b35-c9f3-47ac-a3f4-befc69b4e712/skullpanda-covenant-of-the-white-moon-figure",
     "price": 36,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-09-26T10:00:00.000Z",
     "images": [
@@ -10409,8 +10761,10 @@
     "url": "https://www.popmart.com/fr/products/96b01ffe-2c28-4920-8442-b4a8ddb534c6/hacipupu-snuggle-with-you-series-figures",
     "price": 18,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-01-10T02:00:00.000Z",
     "images": [
@@ -10540,8 +10894,10 @@
     "url": "https://www.popmart.com/fr/products/1d68a076-cf7a-4d06-b535-dcd2b408dd66/lil-peach-riot-holiday-mixtape-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-11-07T10:00:00.000Z",
     "images": [
@@ -10658,7 +11014,7 @@
     "price": 18,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-08-22T02:00:00.000Z",
     "images": [
@@ -12106,7 +12462,7 @@
     "price": 18,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-04-25T02:00:00.000Z",
     "images": [
@@ -12488,10 +12844,8 @@
     "url": "https://www.popmart.com/fr/products/c3223b5b-c606-409b-941c-0f0a6c5bb53d/dimoo-world-disney-series-mickey-vinyl-plush-bag",
     "price": 109,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-03-21T02:00:00.000Z",
     "images": [
@@ -12810,7 +13164,7 @@
     "price": 54,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-01-02T10:00:00.000Z",
     "images": [
@@ -12983,10 +13337,8 @@
     "url": "https://www.popmart.com/fr/products/c7ede05b-663b-4eb6-a74f-dd15ef223a71/dimoo-gentleman-series-18-action-figure",
     "price": 72,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-09-05T10:00:00.000Z",
     "images": [
@@ -14053,7 +14405,7 @@
     "price": 18,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2024-07-05T02:00:00.000Z",
     "images": [
@@ -14930,7 +15282,7 @@
     "price": 54,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-11-28T10:00:00.000Z",
     "images": [
@@ -17332,7 +17684,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-08-29T10:00:00.000Z",
     "images": [
@@ -17712,7 +18064,7 @@
     "price": 240,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-09-30T10:00:00.000Z",
     "images": [
@@ -17994,7 +18346,7 @@
     "price": 20,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2025-10-31T10:00:00.000Z",
     "images": [
@@ -18180,6 +18532,36 @@
         "name": "Whole Set",
         "skuCode": "1251217031*6",
         "barCode": "6941313099234"
+      }
+    ]
+  },
+  {
+    "id": "8ed8c9fb-3aa4-4ef9-89b7-3cea19d164c3",
+    "name": "DIMOO Fairy Tale Wonderland 1/8 Action Figure",
+    "url": "https://www.popmart.com/fr/products/8ed8c9fb-3aa4-4ef9-89b7-3cea19d164c3/dimoo-fairy-tale-wonderland-18-action-figure",
+    "price": 72,
+    "currency": "EUR",
+    "tags": [],
+    "stock": 1,
+    "businessType": "shop",
+    "saleStartAt": "2026-01-23T10:00:00.000Z",
+    "images": [
+      "https://prod-eurasian-res.popmart.com/default/20260120_152003_571690_________2700x3632.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20260120_151955_026548____1_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20260120_151956_182986____2_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20260120_151956_436551____3_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20260120_151956_113872____4_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20260120_151956_150625____5_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20260120_151956_988946____6_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20260120_151957_091316____7_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20260120_151958_631892____8_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20260120_151958_909669____9_____1200x1200.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Item",
+        "skuCode": "1250512001",
+        "barCode": "6941313077003"
       }
     ]
   },
@@ -19360,10 +19742,8 @@
     "url": "https://www.popmart.com/fr/products/3130037b-c6b0-447a-b6aa-5e8cbb9139db/crybaby-shiny-shiny-series-lamp",
     "price": 109,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2025-08-22T02:00:00.000Z",
     "images": [
@@ -19379,6 +19759,39 @@
         "name": "1 Set",
         "skuCode": "1250417011",
         "barCode": "6941313020290"
+      }
+    ]
+  },
+  {
+    "id": "2f7b080f-b46e-49ba-be52-1732890e122a",
+    "name": "CRYBABY Wild but Cutie Series-Phone Charm Blind Box",
+    "url": "https://www.popmart.com/fr/products/2f7b080f-b46e-49ba-be52-1732890e122a/crybaby-wild-but-cutie-series-phone-charm-blind-box",
+    "price": 16,
+    "currency": "EUR",
+    "tags": [],
+    "stock": 2,
+    "businessType": "shop",
+    "saleStartAt": "2025-05-16T02:00:00.000Z",
+    "images": [
+      "https://prod-eurasian-res.popmart.com/default/20250513_101620_414878____1_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20250513_101620_237870____2_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20250513_101620_871214____3_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20250513_101620_948701____4_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20250513_101620_716421____5_____1200x1200.jpg",
+      "https://prod-eurasian-res.popmart.com/default/20250513_101621_833834____6_____1200x1200.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/ezYVfXvTNgIxNUwh-1796222727-20250513_101602_065743_8_1200x1200.jpg",
+      "https://prod-server-r2.popmart.com/uploads/3YhEMZb7kzC4hxNLJjsReyFMjCH4IGwM/RwUSAUJKrjJxECrZ-1796222729-20250513_101612_742158_9_1200x1200.jpg"
+    ],
+    "skus": [
+      {
+        "name": "Single Box",
+        "skuCode": "1250318001",
+        "barCode": "6931571095369"
+      },
+      {
+        "name": "Whole Set",
+        "skuCode": "1250318001*6",
+        "barCode": "6931571095369"
       }
     ]
   },
@@ -19649,10 +20062,8 @@
     "url": "https://www.popmart.com/fr/products/1aa8e2a7-2d1c-49e4-95ee-18cb8c692ac4/crybaby-wild-but-cutie-series-shouder-bag",
     "price": 29,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2025-05-16T02:00:00.000Z",
     "images": [
@@ -20590,8 +21001,10 @@
     "url": "https://www.popmart.com/fr/products/c27262dc-2495-4b67-ab11-aad7b7b0e3fb/skullpanda-where-time-dwells-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "draw",
     "saleStartAt": "2026-09-25T12:00:00.000Z",
     "images": [
@@ -22456,10 +22869,8 @@
     "url": "https://www.popmart.com/fr/products/e95e5f9c-e82a-4beb-9694-ae7672ff990e/apple-of-my-eye-series-twinkle-twinkle-double-cup-gift-box",
     "price": 36,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-09-07T10:00:00.000Z",
     "images": [
@@ -23094,7 +23505,7 @@
     "price": 23,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-08-21T10:00:00.000Z",
     "images": [
@@ -23615,10 +24026,8 @@
     "url": "https://www.popmart.com/fr/products/91c66712-55ae-44f6-91ef-1f2ee61d0df1/-skullpanda-off-mode-series-earphone-bag-2-styles",
     "price": 20,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-08-07T10:00:00.000Z",
     "images": [
@@ -24272,7 +24681,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 2,
+    "stock": 1,
     "businessType": "shop",
     "saleStartAt": "2026-07-17T10:00:00.000Z",
     "images": [
@@ -24434,10 +24843,8 @@
     "url": "https://www.popmart.com/fr/products/c9ed439f-e669-4771-b4ee-969ffe24acad/pop-bean-dimoo-world-disney-classic-series3pcs-per-pack",
     "price": 7,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2025-05-30T11:00:00.000Z",
     "images": [
@@ -24664,10 +25071,8 @@
     "url": "https://www.popmart.com/fr/products/8a616c4c-79aa-4291-ac10-8d8adf164263/dimoo-the-missing-day-series-hand-towel-blind-box",
     "price": 9,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2025-09-19T10:00:00.000Z",
     "images": [
@@ -24735,7 +25140,7 @@
     "price": 18,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-07-03T10:00:00.000Z",
     "images": [
@@ -25084,8 +25489,10 @@
     "url": "https://www.popmart.com/fr/products/f438f221-de66-4559-b15e-bf8b3299b35b/the-monsters-lets-checkmate-series-vinyl-plush-doll",
     "price": 90,
     "currency": "EUR",
-    "tags": [],
-    "stock": 1,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2025-02-21T12:00:00.000Z",
     "images": [
@@ -25412,10 +25819,8 @@
     "url": "https://www.popmart.com/fr/products/2f636975-8208-48b3-8576-57860d098f73/dimoo-memories-we-hold-series-glowing-hourglass-crystal-ball-blind-box",
     "price": 23,
     "currency": "EUR",
-    "tags": [
-      "OUT_OF_STOCK"
-    ],
-    "stock": 0,
+    "tags": [],
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2026-02-13T12:00:00.000Z",
     "images": [
@@ -25591,8 +25996,10 @@
     "url": "https://www.popmart.com/fr/products/966791ed-64d2-40a6-b3b9-bb7b9dddb7d7/the-monsters-10th-anniversary-series-scented-candle",
     "price": 23,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-03-06T12:00:00.000Z",
     "images": [
@@ -25933,8 +26340,10 @@
     "url": "https://www.popmart.com/fr/products/bb16fd73-4069-4e9e-9b9a-56bcb74c1e80/spy-x-family-daily-life-series-figures",
     "price": 15,
     "currency": "EUR",
-    "tags": [],
-    "stock": 2,
+    "tags": [
+      "OUT_OF_STOCK"
+    ],
+    "stock": 0,
     "businessType": "shop",
     "saleStartAt": "2026-06-19T11:00:00.000Z",
     "images": [
@@ -26055,7 +26464,7 @@
     "price": 15,
     "currency": "EUR",
     "tags": [],
-    "stock": 1,
+    "stock": 2,
     "businessType": "shop",
     "saleStartAt": "2024-01-19T12:00:00.000Z",
     "images": [
