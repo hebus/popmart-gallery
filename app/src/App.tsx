@@ -83,7 +83,7 @@ export default function App() {
   const select = (v: View) => { setView(v); scrollTo({ top: 0 }) }
   const open = (p: Product) => { scroll.current = scrollY; openProduct(p.id); scrollTo({ top: 0 }) }
   const back = () => { openProduct(null); requestAnimationFrame(() => { scrollTo({ top: scroll.current }); fx.slideIn(document.getElementById('main')!, -30) }) }
-  const onZoom = (src: string, alt: string) => setZoom({ src, alt })
+  const onZoom = (src: string, alt: string, gallery?: string[]) => setZoom({ src, alt, gallery })
 
   if (error) return <Empty title={t('app.catalogDown.title')}>{t('app.catalogDown.text')}</Empty>
   if (!catalog) return <div className="grid min-h-dvh place-items-center text-muted-foreground">{t('app.loading')}</div>

@@ -12,7 +12,7 @@ import { useT } from '@/i18n'
 
 // Détail : toutes les images du produit, chacune ajoutable à la collection (clic sur l'image ou le bouton) ou aux souhaits
 export function DetailView({ product: p, onBack, onZoom, flyTarget }: {
-  product: Product; onBack: () => void; onZoom: (src: string, alt: string) => void; flyTarget: () => Element | null
+  product: Product; onBack: () => void; onZoom: (src: string, alt: string, gallery?: string[]) => void; flyTarget: () => Element | null
 }) {
   const { t } = useT()
   const collection = useStore((s) => s.collection)
@@ -63,7 +63,7 @@ export function DetailView({ product: p, onBack, onZoom, flyTarget }: {
               <ProductImage src={src} alt={p.name} className={cn('transition-opacity', on && 'opacity-80')} />
               <button
                 type="button" aria-label={t('detail.zoom')}
-                onClick={(e) => { e.stopPropagation(); onZoom(src, p.name) }}
+                onClick={(e) => { e.stopPropagation(); onZoom(src, p.name, p.images) }}
                 className="absolute top-2 right-2 flex size-11 items-center justify-center rounded-full bg-black/55 text-white"
               ><MaximizeIcon size={18} /></button>
               {!on && (
